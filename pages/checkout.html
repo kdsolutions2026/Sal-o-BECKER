@@ -2,18 +2,23 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/brand/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/brand/favicon-becker-round-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="supported-color-schemes" content="light">
   <meta name="theme-color" content="#fbfaf7">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#fbfaf7">
-  <meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Checkout | Becker</title>
-  <meta name="description" content="Finalize sua compra na Becker com Pix imediato, cartao, parcelamento e calculo de frete.">
+  <meta name="description" content="Finalize sua compra na Becker com Pix, cartao e calculo de frete.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Michroma&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles/style.css">
+  <link rel="stylesheet" href="../styles/style.css?v=20261208">
 </head>
 <body data-page="checkout">
   <div class="noise" aria-hidden="true"></div>
@@ -63,8 +68,8 @@
           <section class="checkout-stage is-active" data-stage="customer">
             <div class="checkout-block">
               <span class="eyebrow">Etapa 1</span>
-              <h2>Quem vai receber este pedido?</h2>
-              <p>Preencha seus dados de contato primeiro. O e-mail e opcional aqui e nao vai mais aparecer dentro do Pix.</p>
+              <h2 tabindex="-1">Quem vai receber este pedido?</h2>
+              <p>Preencha seus dados de contato. A confirmacao do pagamento e os detalhes do pedido serao enviados por e-mail.</p>
             </div>
 
             <form class="checkout-customer-form" data-customer-form novalidate>
@@ -85,7 +90,7 @@
                 </label>
                 <label>
                   E-mail de contato
-                  <input type="email" name="email" placeholder="voce@email.com (opcional)" autocomplete="email">
+                  <input type="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
                 </label>
               </div>
               <label>
@@ -102,7 +107,7 @@
           <section class="checkout-stage" data-stage="shipping" hidden>
             <div class="checkout-block">
               <span class="eyebrow">Etapa 2</span>
-              <h2>Como voce quer receber?</h2>
+              <h2 tabindex="-1">Como voce quer receber?</h2>
               <p>Escolha retirada no salao ou entrega com simulacao de frete por CEP antes de seguir para o pagamento.</p>
             </div>
 
@@ -121,10 +126,57 @@
               <div class="checkout-shipping-form" data-shipping-form hidden>
                 <label>
                   CEP de entrega
-                  <input type="text" name="shippingZip" data-shipping-zip placeholder="00000-000" inputmode="numeric" autocomplete="postal-code">
+                  <input type="text" name="shippingZip" data-shipping-zip placeholder="00000-000" inputmode="numeric" autocomplete="postal-code" maxlength="9" disabled>
                 </label>
                 <button class="btn small" type="button" data-calc-shipping>Calcular frete</button>
-                <p class="checkout-shipping-feedback" data-shipping-feedback>Digite o CEP para simular o frete.</p>
+                <label data-shipping-services hidden>
+                  Modalidade de frete
+                  <select name="shippingService" data-shipping-service></select>
+                </label>
+                <p class="checkout-shipping-feedback" data-shipping-feedback role="status">Digite o CEP para simular o frete.</p>
+                <div class="checkout-shipping-address" data-shipping-address>
+                  <div class="form-row">
+                    <label>
+                      Rua
+                      <input type="text" name="shippingStreet" data-shipping-street placeholder="Nome da rua" autocomplete="address-line1" maxlength="120" disabled>
+                    </label>
+                    <label>
+                      Numero
+                      <input type="text" name="shippingNumber" data-shipping-number placeholder="Ex.: 886" autocomplete="address-line2" maxlength="20" disabled>
+                    </label>
+                  </div>
+                  <div class="form-row">
+                    <label>
+                      Bairro
+                      <input type="text" name="shippingNeighborhood" data-shipping-neighborhood placeholder="Seu bairro" autocomplete="address-level3" maxlength="80" disabled>
+                    </label>
+                    <label>
+                      Cidade
+                      <input type="text" name="shippingCity" data-shipping-city placeholder="Sua cidade" autocomplete="address-level2" maxlength="80" disabled>
+                    </label>
+                  </div>
+                  <div class="form-row">
+                    <label>
+                      Estado
+                      <select name="shippingState" data-shipping-state autocomplete="address-level1" disabled>
+                        <option value="">Selecione</option>
+                        <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+                        <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+                        <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+                        <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                        <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+                        <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+                        <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+                        <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                        <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+                      </select>
+                    </label>
+                    <label>
+                      Complemento <span class="checkout-optional">(opcional)</span>
+                      <input type="text" name="shippingComplement" data-shipping-complement placeholder="Apto, bloco ou referencia" autocomplete="address-line3" maxlength="120" disabled>
+                    </label>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -137,8 +189,8 @@
           <section class="checkout-stage" data-stage="payment" hidden>
             <div class="checkout-block">
               <span class="eyebrow">Etapa 3</span>
-              <h2>Escolha como pagar</h2>
-              <p>Para Pix, o QR Code e gerado na hora. Para cartao, o parcelamento aparece automaticamente no formulario do Mercado Pago.</p>
+              <h2 tabindex="-1">Escolha como pagar</h2>
+              <p>Para Pix, o QR Code e gerado na hora. No cartao, o pagamento e feito em uma unica vez.</p>
             </div>
 
             <div class="checkout-payment-chooser" data-payment-chooser>
@@ -148,9 +200,9 @@
                 <span>Gera na hora, sem pedir e-mail novamente.</span>
               </button>
               <button class="checkout-payment-method" type="button" data-payment-method="card">
-                <small>Parcelado</small>
+                <small>Pagamento unico</small>
                 <strong>Cartao de credito</strong>
-                <span>Pague no site com parcelamento automatico.</span>
+                <span>Pague com seguranca diretamente no site.</span>
               </button>
             </div>
 
@@ -173,7 +225,7 @@
               <div class="checkout-block">
                 <span class="eyebrow">Cartao</span>
                 <h3>Pagar com cartao</h3>
-                <p>O formulario abaixo mostra apenas cartao de credito, com parcelamento automatico.</p>
+                <p>Preencha os dados do cartao para concluir o pagamento.</p>
               </div>
               <div class="checkout-brick-card">
                 <div id="cardPaymentBrick_container"></div>
@@ -193,7 +245,7 @@
               </div>
 
               <div class="checkout-pix" data-mp-pix hidden>
-                <img data-mp-pix-image alt="QR Code Pix do pedido">
+                <img data-mp-pix-image alt="QR Code Pix do pedido" decoding="async" loading="lazy">
               <label>
                 Copia e cola do Pix
                 <textarea data-mp-pix-code readonly></textarea>
@@ -204,6 +256,7 @@
               <div class="checkout-result-meta" data-mp-result-meta></div>
               <div class="checkout-result-actions" data-mp-result-actions hidden>
                 <a class="btn" href="../index.html" data-back-home>Voltar ao inicio</a>
+                <a class="btn ghost dark" href="https://wa.me/5517997711729?text=Ola%2C%20gostaria%20de%20falar%20sobre%20meu%20pedido%20na%20Becker." target="_blank" rel="noopener">Falar com o salao</a>
               </div>
             </div>
 
@@ -265,7 +318,7 @@
 
   <script src="https://sdk.mercadopago.com/js/v2"></script>
   <script src="../scripts/runtime-config.js"></script>
-  <script src="../scripts/store-refresh.js"></script>
-  <script src="../scripts/mercadopago-checkout.js?v=20260708f"></script>
+  <script src="../scripts/store-refresh.js?v=20261208"></script>
+  <script src="../scripts/mercadopago-checkout.js?v=20261212"></script>
 </body>
 </html>

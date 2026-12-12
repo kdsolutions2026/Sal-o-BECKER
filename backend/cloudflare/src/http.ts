@@ -30,6 +30,7 @@ export function corsHeaders(req: Request, env: Env) {
     ...(allowOrigin ? { "Access-Control-Allow-Origin": allowOrigin } : {}),
     "Access-Control-Allow-Headers": "content-type, x-idempotency-key",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Expose-Headers": "Retry-After",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -66,10 +67,27 @@ export async function readJsonBody(req: Request, maxBytes = 64 * 1024) {
     throw Object.assign(new Error("Solicitacao muito grande."), { status: 413 });
   }
 
-  const raw = await req.text();
-  if (new TextEncoder().encode(raw).byteLength > maxBytes) {
-    throw Object.assign(new Error("Solicitacao muito grande."), { status: 413 });
+  const reader = req.body?.getReader();
+  if (!reader) return {};
+
+  const decoder = new TextDecoder();
+  let size = 0;
+  let raw = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel().catch(() => undefined);
+        throw Object.assign(new Error("Solicitacao muito grande."), { status: 413 });
+      }
+      raw += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
   }
+  raw += decoder.decode();
 
   try {
     return raw ? JSON.parse(raw) : {};

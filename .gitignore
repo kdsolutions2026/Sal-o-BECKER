@@ -1,0 +1,4 @@
+.vercel
+.env*
+PACOTE-GITHUB-CLOUDFLARE/
+tmp/

@@ -1,0 +1,19 @@
+{
+  "name": "Becker",
+  "short_name": "Becker",
+  "icons": [
+    {
+      "src": "/assets/img/brand/favicon-becker-round-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/brand/favicon-becker-round-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "display": "standalone"
+}

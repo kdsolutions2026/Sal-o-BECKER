@@ -12,7 +12,7 @@ function parseSignature(value: string) {
   };
 }
 
-function toHex(buffer: ArrayBuffer) {
+export function bytesToHex(buffer: ArrayBuffer) {
   return Array.from(new Uint8Array(buffer))
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
@@ -27,6 +27,9 @@ function timingSafeEqual(left: string, right: string) {
   return difference === 0;
 }
 
+const MAX_WEBHOOK_AGE_MS = 72 * 60 * 60 * 1000;
+const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
+
 export async function verifyMercadoPagoSignature(req: Request, secret: string) {
   const signatureHeader = req.headers.get("x-signature") || "";
   const requestId = req.headers.get("x-request-id") || "";
@@ -34,7 +37,12 @@ export async function verifyMercadoPagoSignature(req: Request, secret: string) {
   const dataId = (url.searchParams.get("data.id") || url.searchParams.get("id") || "").toLowerCase();
   const { timestamp, signature } = parseSignature(signatureHeader);
 
-  if (!secret || !dataId || !requestId || !timestamp || !signature) return false;
+  if (!secret || !/^\d{1,40}$/.test(dataId) || !/^[a-zA-Z0-9_-]{1,128}$/.test(requestId)) return false;
+  if (!/^(\d{10}|\d{13})$/.test(timestamp) || !/^[a-f0-9]{64}$/i.test(signature)) return false;
+
+  const signedAt = Number(timestamp) * (timestamp.length === 10 ? 1000 : 1);
+  const age = Date.now() - signedAt;
+  if (age > MAX_WEBHOOK_AGE_MS || age < -MAX_CLOCK_SKEW_MS) return false;
 
   const manifest = `id:${dataId};request-id:${requestId};ts:${timestamp};`;
   const key = await crypto.subtle.importKey(
@@ -45,5 +53,5 @@ export async function verifyMercadoPagoSignature(req: Request, secret: string) {
     ["sign"],
   );
   const digest = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(manifest));
-  return timingSafeEqual(toHex(digest), signature.toLowerCase());
+  return timingSafeEqual(bytesToHex(digest), signature.toLowerCase()) ? { paymentId: dataId, requestId } : false;
 }

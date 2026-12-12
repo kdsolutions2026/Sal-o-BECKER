@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://sal-o-becker.vercel.app/sitemap.xml
+
+Sitemap: https://salaobecker.com.br/sitemap.xml
