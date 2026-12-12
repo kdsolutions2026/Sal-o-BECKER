@@ -29,6 +29,7 @@ const server = http.createServer(async (request, response) => {
       status: "pending",
       status_detail: "pending_waiting_payment",
       payment_method_id: payload.payment_method_id,
+      currency_id: "BRL",
       transaction_amount: payload.transaction_amount,
       external_reference: payload.external_reference,
       point_of_interaction: {

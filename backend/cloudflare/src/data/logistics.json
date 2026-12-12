@@ -18,18 +18,18 @@
   },
   "products": [
     {
-      "id": "pagamento-teste-1-real",
-      "name": "Teste de pagamento - R$ 1,00",
-      "price_brl": 1,
-      "price_label": null,
+      "id": "cha-allevo-becker",
+      "name": "Cha Allevo Becker",
+      "price_brl": null,
+      "price_label": "Produto indisponivel",
       "default_quantity": 1,
-      "weight_kg": null,
-      "width_cm": null,
-      "height_cm": null,
-      "length_cm": null,
-      "data_status": "produto_virtual_temporario",
+      "weight_kg": 0.06,
+      "width_cm": 12,
+      "height_cm": 18,
+      "length_cm": 6,
+      "data_status": "removido_da_loja",
       "shipping_enabled": false,
-      "notes": "Item virtual temporario para homologacao do checkout. Usar apenas com retirada no salao e remover apos o teste."
+      "notes": "Produto removido da loja e bloqueado para checkout."
     },
     {
       "id": "lanza-trauma-treatment",
@@ -46,36 +46,8 @@
       "notes": "Leave-in compacto."
     },
     {
-      "id": "lanza-healing-curls-conditioner",
-      "name": "L'Anza Healing Curls Conditioner",
-      "price_brl": 307,
-      "price_label": null,
-      "default_quantity": 1,
-      "weight_kg": 0.32,
-      "width_cm": 7,
-      "height_cm": 22,
-      "length_cm": 7,
-      "data_status": "estimado_para_teste",
-      "shipping_enabled": true,
-      "notes": "Condicionador em frasco medio."
-    },
-    {
-      "id": "lanza-colorcare-shampoo",
-      "name": "L'Anza Healing ColorCare Shampoo",
-      "price_brl": 312,
-      "price_label": null,
-      "default_quantity": 1,
-      "weight_kg": 0.34,
-      "width_cm": 7,
-      "height_cm": 22,
-      "length_cm": 7,
-      "data_status": "estimado_para_teste",
-      "shipping_enabled": true,
-      "notes": "Shampoo em frasco medio."
-    },
-    {
       "id": "sh-rd-protein-cream",
-      "name": "N.p.p.e. Sh-rd Nutra Protein Hair Treatment",
+      "name": "N.p.p.e. Sh-rd Nutra Protein Hair Treatment - 10 ml",
       "price_brl": 110,
       "price_label": null,
       "default_quantity": 1,
@@ -85,21 +57,21 @@
       "length_cm": 4,
       "data_status": "estimado_para_teste",
       "shipping_enabled": true,
-      "notes": "Tratamento em bisnaga."
+      "notes": "Tratamento em embalagem de 10 ml."
     },
     {
-      "id": "redken-all-soft-shampoo",
-      "name": "Redken All Soft Shampoo",
-      "price_brl": null,
-      "price_label": "Consultar valor",
+      "id": "sh-rd-protein-cream-50ml",
+      "name": "N.p.p.e. Sh-rd Nutra Protein Hair Treatment - 50 ml",
+      "price_brl": 280,
+      "price_label": null,
       "default_quantity": 1,
-      "weight_kg": 0.34,
-      "width_cm": 7,
-      "height_cm": 22,
-      "length_cm": 7,
-      "data_status": "estimado_sem_preco",
-      "shipping_enabled": false,
-      "notes": "Definir preco antes de liberar checkout automatico."
+      "weight_kg": 0.18,
+      "width_cm": 6,
+      "height_cm": 17,
+      "length_cm": 4,
+      "data_status": "estimado_para_teste",
+      "shipping_enabled": true,
+      "notes": "Tratamento em embalagem de 50 ml."
     },
     {
       "id": "kerastase-nutritive-bain-satin",
@@ -160,7 +132,7 @@
     {
       "id": "wella-ultimate-luxe-oil-conditioner",
       "name": "Wella Ultimate Luxe Oil Condicionador de Nutricao",
-      "price_brl": 212,
+      "price_brl": 296,
       "price_label": null,
       "default_quantity": 1,
       "weight_kg": 0.31,
@@ -174,7 +146,7 @@
     {
       "id": "wella-ultimate-luxe-shampoo",
       "name": "Shampoo Wella Professionals Ultimate Luxe",
-      "price_brl": 296,
+      "price_brl": 212,
       "price_label": null,
       "default_quantity": 1,
       "weight_kg": 0.34,
@@ -300,7 +272,7 @@
     {
       "id": "anazoe-oleo-argan",
       "name": "Oleo de Argan Anazoe",
-      "price_brl": 79.9,
+      "price_brl": 75,
       "price_label": null,
       "default_quantity": 1,
       "weight_kg": 0.12,
@@ -310,6 +282,20 @@
       "data_status": "estimado_para_teste",
       "shipping_enabled": true,
       "notes": "Oleo pequeno."
+    },
+    {
+      "id": "anazoe-oleo-girassol",
+      "name": "Oleo de Girassol Anazoe",
+      "price_brl": 50,
+      "price_label": null,
+      "default_quantity": 1,
+      "weight_kg": 0.12,
+      "width_cm": 4,
+      "height_cm": 13,
+      "length_cm": 4,
+      "data_status": "estimado_para_teste",
+      "shipping_enabled": true,
+      "notes": "Oleo pequeno. Confirme peso e dimensoes da embalagem antes do envio."
     },
     {
       "id": "anazoe-oleo-ricino",
@@ -342,7 +328,7 @@
     {
       "id": "anazoe-oleo-rosa-mosqueta",
       "name": "Oleo de Rosa Mosqueta Anazoe",
-      "price_brl": 89.9,
+      "price_brl": 75,
       "price_label": null,
       "default_quantity": 1,
       "weight_kg": 0.12,
@@ -352,6 +338,20 @@
       "data_status": "estimado_para_teste",
       "shipping_enabled": true,
       "notes": "Oleo pequeno."
+    },
+    {
+      "id": "produto-teste-cartao",
+      "name": "Produto teste de cartao",
+      "price_brl": 1,
+      "price_label": null,
+      "default_quantity": 1,
+      "weight_kg": null,
+      "width_cm": null,
+      "height_cm": null,
+      "length_cm": null,
+      "data_status": "teste_interno_checkout",
+      "shipping_enabled": false,
+      "notes": "Item tecnico de R$ 1,00 para teste de cartao com retirada no salao."
     }
   ]
 }

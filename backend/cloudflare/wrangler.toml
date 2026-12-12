@@ -7,11 +7,40 @@ preview_urls = false
 [observability]
 enabled = true
 
+[observability.logs]
+enabled = true
+invocation_logs = false
+
+[triggers]
+crons = ["17 6 * * *"]
+
 [vars]
 ALLOWED_ORIGINS = "https://salaobecker.com.br,https://www.salaobecker.com.br,https://sal-o-becker.vercel.app,http://localhost:5500,http://127.0.0.1:5500"
+ORDER_NOTIFICATION_FROM = "Salao Becker <pedidos@salaobecker.com.br>"
+ORDER_NOTIFICATION_TO = "financeirosalaobecker@gmail.com"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "salao-becker"
 database_id = "59de030c-97c1-4403-92b5-0c37fa992e0d"
 migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "PAYMENT_LIMIT"
+namespace_id = "193071301"
+simple = { limit = 8, period = 60 }
+
+[[ratelimits]]
+name = "PAYMENT_STATUS_LIMIT"
+namespace_id = "193071302"
+simple = { limit = 90, period = 60 }
+
+[[ratelimits]]
+name = "SHIPPING_LIMIT"
+namespace_id = "193071303"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "WEBHOOK_LIMIT"
+namespace_id = "193071304"
+simple = { limit = 240, period = 60 }

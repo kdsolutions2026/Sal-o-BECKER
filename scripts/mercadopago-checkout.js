@@ -24,7 +24,14 @@
       supabase: "process-payment",
       php: "../../backend/api/process-payment.php",
     },
+    paymentStatus: {
+      node: "http://localhost:3000/api/payment-status",
+      supabase: "payment-status",
+      php: "../../backend/api/payment-status.php",
+    },
   };
+
+  const SALON_PHONE_DISPLAY = "(17) 99771-1729";
 
   const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const summaryItems = document.querySelector("[data-mp-summary-items]");
@@ -53,6 +60,22 @@
   const shippingZipInput = document.querySelector("[data-shipping-zip]");
   const shippingCalcButton = document.querySelector("[data-calc-shipping]");
   const shippingFeedback = document.querySelector("[data-shipping-feedback]");
+  const shippingServices = document.querySelector("[data-shipping-services]");
+  const shippingServiceSelect = document.querySelector("[data-shipping-service]");
+  const shippingStreetInput = document.querySelector("[data-shipping-street]");
+  const shippingNumberInput = document.querySelector("[data-shipping-number]");
+  const shippingNeighborhoodInput = document.querySelector("[data-shipping-neighborhood]");
+  const shippingCityInput = document.querySelector("[data-shipping-city]");
+  const shippingStateInput = document.querySelector("[data-shipping-state]");
+  const shippingComplementInput = document.querySelector("[data-shipping-complement]");
+  const shippingAddressInputs = [
+    shippingStreetInput,
+    shippingNumberInput,
+    shippingNeighborhoodInput,
+    shippingCityInput,
+    shippingStateInput,
+    shippingComplementInput,
+  ].filter(Boolean);
   const paymentChooser = document.querySelector("[data-payment-chooser]");
   const paymentMethodButtons = Array.from(document.querySelectorAll("[data-payment-method]"));
   const paymentPanels = Array.from(document.querySelectorAll("[data-payment-panel]"));
@@ -71,16 +94,21 @@
     shippingAmount: 0,
     shippingLabel: "Retirada no salao",
     shippingZip: "",
+    shippingServiceCode: "",
     orderTotal: 0,
   };
 
-  let bricksBuilder = null;
-  let cardPaymentBrickController = null;
-  let cardBrickMountId = null;
-  let cardBrickRenderedAmount = null;
-  let isRenderingCardBrick = false;
+  let mercadoPagoClient = null;
+  let cardFormController = null;
+  let cardFormRenderedAmount = null;
+  let installmentOptionsObserver = null;
+  let isRenderingCardForm = false;
   let isTestMode = false;
   let checkoutConfigPromise = null;
+  let paymentStatusTimer = null;
+  let activePaymentStatus = null;
+  let shippingOptions = [];
+  let shippingQuoteRevision = 0;
 
   const endpoint = (key) => {
     // Prefer Supabase whenever runtime config is available, even from file:// during manual QA.
@@ -111,6 +139,8 @@
       items: checkoutState.items.map((item) => [item.id, item.qty]),
       shippingMode: checkoutState.shippingMode,
       shippingZip: checkoutState.shippingZip,
+      shippingServiceCode: checkoutState.shippingServiceCode === "PAC" ? undefined : checkoutState.shippingServiceCode || undefined,
+      shippingAddress: getShippingAddressData(),
       cpf: buyer.cpf,
       email: buyer.email,
       token: String(formData?.token || ""),
@@ -171,7 +201,7 @@
         const qty = Math.max(1, Number(entry.qty || 1));
         return {
           id: product.id,
-          name: product.name,
+          name: product.checkoutName || product.name,
           image: product.image,
           qty,
           unitPrice: Number(product.price),
@@ -234,12 +264,12 @@
     shippingFeedback.dataset.tone = tone || "neutral";
   };
 
-  const showResult = ({ title, message, meta, pix, tone, showBackHome }) => {
+  const showResult = ({ title, message, meta = [], pix, tone, showBackHome }) => {
     resultEl.hidden = false;
     resultEl.dataset.tone = tone || "neutral";
     resultTitleEl.textContent = title;
     resultMessageEl.textContent = message;
-    resultMetaEl.innerHTML = meta || "";
+    resultMetaEl.replaceChildren(...meta);
     if (resultBadgeEl) resultBadgeEl.hidden = tone !== "success";
     if (resultActionsEl) resultActionsEl.hidden = !showBackHome;
 
@@ -261,7 +291,7 @@
     resultEl.dataset.tone = "neutral";
     resultTitleEl.textContent = "Pagamento iniciado";
     resultMessageEl.textContent = "Seu pedido foi enviado para processamento.";
-    resultMetaEl.innerHTML = "";
+    resultMetaEl.replaceChildren();
     if (resultBadgeEl) resultBadgeEl.hidden = true;
     if (resultActionsEl) resultActionsEl.hidden = true;
     pixBoxEl.hidden = true;
@@ -330,6 +360,50 @@
 
   const formatZip = (value) => normalizeDigits(value).slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
 
+  const getShippingAddressData = () => ({
+    street: String(shippingStreetInput?.value || "").trim(),
+    number: String(shippingNumberInput?.value || "").trim(),
+    neighborhood: String(shippingNeighborhoodInput?.value || "").trim(),
+    city: String(shippingCityInput?.value || "").trim(),
+    state: String(shippingStateInput?.value || "").trim().toUpperCase(),
+    complement: String(shippingComplementInput?.value || "").trim(),
+  });
+
+  const buildShippingPayload = () => ({
+    mode: checkoutState.shippingMode,
+    zip: checkoutState.shippingZip,
+    serviceCode: checkoutState.shippingServiceCode || undefined,
+    ...getShippingAddressData(),
+  });
+
+  const clearShippingQuote = () => {
+    shippingQuoteRevision++;
+    shippingOptions = [];
+    shippingServices.hidden = true;
+    shippingServiceSelect.replaceChildren();
+    checkoutState.shippingZip = "";
+    checkoutState.shippingServiceCode = "";
+    checkoutState.shippingAmount = 0;
+    checkoutState.shippingLabel = checkoutState.shippingMode === "pickup" ? "Retirada no salao" : "Calcule o frete";
+  };
+
+  const applyShippingService = (service) => {
+    checkoutState.shippingServiceCode = service.code || "";
+    checkoutState.shippingAmount = Number(service.amount);
+    checkoutState.shippingLabel = service.serviceLabel || "Entrega";
+    renderSummary();
+    setShippingFeedback(
+      `${checkoutState.shippingLabel}: ${money.format(checkoutState.shippingAmount)}. Prazo estimado: ${service.estimate}.`,
+      "success",
+    );
+    showStatus("Frete calculado e total atualizado no pedido.", "ready");
+  };
+
+  shippingServiceSelect?.addEventListener("change", () => {
+    const service = shippingOptions.find((option) => option.code === shippingServiceSelect.value);
+    if (service) applyShippingService(service);
+  });
+
   customerForm.querySelector('input[name="cpf"]')?.addEventListener("input", (event) => {
     event.target.value = formatCpf(event.target.value);
   });
@@ -340,6 +414,9 @@
 
   shippingZipInput?.addEventListener("input", (event) => {
     event.target.value = formatZip(event.target.value);
+    clearShippingQuote();
+    renderSummary();
+    setShippingFeedback("CEP alterado. Calcule o frete novamente.", "neutral");
   });
 
   copyPixButton?.addEventListener("click", async () => {
@@ -380,6 +457,12 @@
     if (!customerForm.reportValidity()) return false;
     const buyer = getBuyerData();
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyer.email)) {
+      showStatus("Digite um e-mail valido para receber a confirmacao do pedido.", "error");
+      customerForm.querySelector('input[name="email"]')?.focus();
+      return false;
+    }
+
     if (!isValidCpf(buyer.cpf)) {
       showStatus("Digite um CPF valido antes de continuar.", "error");
       customerForm.querySelector('input[name="cpf"]')?.focus();
@@ -397,7 +480,7 @@
 
   const validateShipping = () => {
     if (checkoutState.shippingMode === "pickup") return true;
-    if (checkoutState.shippingZip.length !== 8) {
+    if (checkoutState.shippingZip.length !== 8 || checkoutState.shippingZip !== normalizeDigits(shippingZipInput?.value)) {
       showStatus("Calcule o frete com um CEP valido antes de continuar.", "error");
       shippingZipInput?.focus();
       return false;
@@ -406,17 +489,151 @@
       showStatus("Calcule o frete antes de seguir para o pagamento.", "error");
       return false;
     }
+
+    const address = getShippingAddressData();
+    if (address.street.length < 2) {
+      showStatus("Informe a rua do endereco de entrega.", "error");
+      shippingStreetInput?.focus();
+      return false;
+    }
+    if (!address.number) {
+      showStatus("Informe o numero do endereco de entrega.", "error");
+      shippingNumberInput?.focus();
+      return false;
+    }
+    if (address.neighborhood.length < 2) {
+      showStatus("Informe o bairro do endereco de entrega.", "error");
+      shippingNeighborhoodInput?.focus();
+      return false;
+    }
+    if (address.city.length < 2) {
+      showStatus("Informe a cidade do endereco de entrega.", "error");
+      shippingCityInput?.focus();
+      return false;
+    }
+    if (!/^[A-Z]{2}$/.test(address.state)) {
+      showStatus("Selecione o estado do endereco de entrega.", "error");
+      shippingStateInput?.focus();
+      return false;
+    }
     return true;
   };
 
-  const buildPaymentMeta = (payload) =>
-    [
-      payload.paymentId ? `<div><span>Pagamento</span><strong>#${payload.paymentId}</strong></div>` : "",
-      payload.status ? `<div><span>Status</span><strong>${payload.status}</strong></div>` : "",
-      payload.statusDetail ? `<div><span>Detalhe</span><strong>${payload.statusDetail}</strong></div>` : "",
-      payload.shippingAmount ? `<div><span>Frete</span><strong>${money.format(payload.shippingAmount)}</strong></div>` : "",
-      payload.amount ? `<div><span>Total</span><strong>${money.format(payload.amount)}</strong></div>` : "",
-    ].join("");
+  const buildPaymentMeta = (payload) => [
+    ["Pagamento", payload.paymentId && `#${payload.paymentId}`],
+    ["Status", payload.status],
+    ["Detalhe", payload.statusDetail],
+    ["Frete", payload.shippingAmount && money.format(payload.shippingAmount)],
+    ["Total", payload.amount && money.format(payload.amount)],
+  ].filter(([, value]) => value).map(([label, value]) => {
+    const row = document.createElement("div");
+    const caption = document.createElement("span");
+    const detail = document.createElement("strong");
+    caption.textContent = label;
+    detail.textContent = value;
+    row.append(caption, detail);
+    return row;
+  });
+
+  const stopPaymentStatusPolling = () => {
+    if (paymentStatusTimer) window.clearTimeout(paymentStatusTimer);
+    paymentStatusTimer = null;
+    activePaymentStatus = null;
+  };
+
+  const showApprovedPayment = (payload) => {
+    stopPaymentStatusPolling();
+    syncCartUi();
+    showStatus("Pagamento confirmado. Pedido concluido com sucesso!", "success");
+    showResult({
+      title: "Pagamento confirmado!",
+      message: `Recebemos seu pagamento e seu pedido foi concluido. Para qualquer duvida, entre em contato com o salao pelo WhatsApp ${SALON_PHONE_DISPLAY}.`,
+      meta: buildPaymentMeta(payload),
+      tone: "success",
+      showBackHome: true,
+    });
+  };
+
+  const failedPaymentStatuses = new Set(["rejected", "cancelled", "refunded", "charged_back"]);
+
+  const showFailedPayment = (payload) => {
+    stopPaymentStatusPolling();
+    showStatus("O pagamento nao foi aprovado.", "error");
+    showResult({
+      title: "Pagamento nao aprovado",
+      message: `O pagamento nao foi confirmado. Para qualquer duvida, entre em contato com o salao pelo WhatsApp ${SALON_PHONE_DISPLAY}.`,
+      meta: buildPaymentMeta(payload),
+      tone: "error",
+      showBackHome: false,
+    });
+  };
+
+  const schedulePaymentStatusCheck = (delay = 5000) => {
+    if (!activePaymentStatus) return;
+    paymentStatusTimer = window.setTimeout(checkPaymentStatus, delay);
+  };
+
+  async function checkPaymentStatus() {
+    const current = activePaymentStatus;
+    if (!current) return;
+
+    if (document.hidden) {
+      schedulePaymentStatusCheck();
+      return;
+    }
+
+    try {
+      const query = new URLSearchParams({
+        paymentId: String(current.paymentId),
+        externalReference: String(current.externalReference),
+      });
+      const response = await fetch(`${endpoint("paymentStatus")}?${query.toString()}`, {
+        headers: { Accept: "application/json" },
+      });
+      if (response.status === 429) {
+        schedulePaymentStatusCheck((Number(response.headers.get("Retry-After")) || 60) * 1000);
+        return;
+      }
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Nao foi possivel consultar o pagamento.");
+
+      if (payload.status === "approved") {
+        showApprovedPayment(payload);
+        return;
+      }
+
+      if (failedPaymentStatuses.has(payload.status)) {
+        showFailedPayment(payload);
+        return;
+      }
+
+      current.attempts += 1;
+      if (current.attempts >= 180) {
+        stopPaymentStatusPolling();
+        showStatus("A confirmacao ainda esta pendente. Se voce ja pagou, aguarde a compensacao do Mercado Pago.", "warning");
+        return;
+      }
+
+      const methodLabel = current.paymentMethodId === "pix" ? "Pix" : "pagamento com cartao";
+      showStatus(`Aguardando a confirmacao do ${methodLabel}. Esta pagina atualiza automaticamente.`, "loading");
+    } catch (error) {
+      console.warn("payment-status-check-failed", error);
+    }
+
+    schedulePaymentStatusCheck();
+  }
+
+  const startPaymentStatusPolling = (payload) => {
+    stopPaymentStatusPolling();
+    if (!payload.paymentId || !payload.externalReference || isTestMode) return;
+    activePaymentStatus = {
+      paymentId: payload.paymentId,
+      externalReference: payload.externalReference,
+      paymentMethodId: payload.paymentMethodId || checkoutState.paymentMethod,
+      attempts: 0,
+    };
+    schedulePaymentStatusCheck(2500);
+  };
 
   const updateStageUi = () => {
     stageEls.forEach((stageEl) => {
@@ -432,12 +649,21 @@
   };
 
   const updateShippingModeUi = () => {
+    const isDelivery = checkoutState.shippingMode === "delivery";
     shippingModes?.querySelectorAll(".checkout-shipping-option").forEach((label) => {
       const input = label.querySelector('input[name="shippingMode"]');
       label.classList.toggle("active", input?.value === checkoutState.shippingMode);
     });
 
-    if (shippingForm) shippingForm.hidden = checkoutState.shippingMode !== "delivery";
+    if (shippingForm) shippingForm.hidden = !isDelivery;
+    if (shippingZipInput) {
+      shippingZipInput.disabled = !isDelivery;
+      shippingZipInput.required = isDelivery;
+    }
+    shippingAddressInputs.forEach((input) => {
+      input.disabled = !isDelivery;
+      input.required = isDelivery && input !== shippingComplementInput;
+    });
   };
 
   const updatePaymentUi = () => {
@@ -454,8 +680,15 @@
     if (stage === "shipping" && !validateBuyerForm()) return;
     if (stage === "payment" && (!validateBuyerForm() || !validateShipping())) return;
 
+    const stageChanged = checkoutState.currentStage !== stage;
     checkoutState.currentStage = stage;
     updateStageUi();
+
+    if (stageChanged) {
+      const activeStage = stageEls.find((element) => element.dataset.stage === stage);
+      activeStage?.querySelector("h2")?.focus({ preventScroll: true });
+      activeStage?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
 
     if (stage === "customer") {
       showStatus("Preencha seus dados para seguir para a entrega.", "neutral");
@@ -471,36 +704,164 @@
       if (checkoutState.paymentMethod === "pix") {
         showStatus("Clique em gerar Pix para mostrar o QR Code imediatamente.", "ready");
       } else {
-        await renderCardPaymentBrick();
+        await renderCardPaymentForm();
       }
     }
   };
 
   const ensureMercadoPago = async () => {
-    if (bricksBuilder) return bricksBuilder;
+    if (mercadoPagoClient) return mercadoPagoClient;
 
     const config = await loadCheckoutConfig();
-    const mp = new MercadoPago(config.publicKey, { locale: "pt-BR" });
-    bricksBuilder = mp.bricks();
-    return bricksBuilder;
+    mercadoPagoClient = new MercadoPago(config.publicKey, { locale: "pt-BR" });
+    return mercadoPagoClient;
   };
 
-  const unmountCardBrick = async () => {
-    if (cardPaymentBrickController?.unmount) {
-      await cardPaymentBrickController.unmount();
+  const unmountCardForm = async () => {
+    installmentOptionsObserver?.disconnect();
+    installmentOptionsObserver = null;
+    if (cardFormController?.unmount) {
+      await cardFormController.unmount();
     }
-    cardPaymentBrickController = null;
-    cardBrickRenderedAmount = null;
-    cardBrickMountId = null;
+    cardFormController = null;
+    cardFormRenderedAmount = null;
     if (cardBrickContainer) cardBrickContainer.innerHTML = "";
   };
 
-  async function renderCardPaymentBrick() {
+  const cardFormMarkup = () => `
+    <form id="checkout-card-form" class="checkout-card-form" novalidate>
+      <div class="checkout-card-form__title">
+        <strong>Cartao de credito ou debito</strong>
+        <span>Ambiente seguro</span>
+      </div>
+      <label class="checkout-card-field">
+        Numero do cartao
+        <div id="checkout-card-number" class="checkout-card-secure-field"></div>
+      </label>
+      <div class="checkout-card-form__row">
+        <label class="checkout-card-field">
+          Data de vencimento
+          <div id="checkout-card-expiration" class="checkout-card-secure-field"></div>
+        </label>
+        <label class="checkout-card-field">
+          Codigo de seguranca
+          <div id="checkout-card-security" class="checkout-card-secure-field"></div>
+        </label>
+      </div>
+      <label class="checkout-card-field">
+        Nome do titular como aparece no cartao
+        <input id="checkout-cardholder-name" type="text" autocomplete="cc-name" required>
+      </label>
+      <div class="checkout-card-issuer">
+        <label class="checkout-card-field">
+          Banco emissor
+          <select id="checkout-card-issuer"></select>
+        </label>
+      </div>
+      <select id="checkout-card-installments" hidden aria-hidden="true" tabindex="-1">
+        <option value="1" selected>Pagamento unico</option>
+      </select>
+      <div class="checkout-card-form__row">
+        <label class="checkout-card-field">
+          Documento do titular
+          <select id="checkout-card-identification-type"></select>
+        </label>
+        <label class="checkout-card-field">
+          Numero do documento
+          <input id="checkout-card-identification-number" type="text" inputmode="numeric" autocomplete="off" required>
+        </label>
+      </div>
+      <label class="checkout-card-field">
+        E-mail
+        <input id="checkout-cardholder-email" type="email" autocomplete="email" required>
+      </label>
+      <progress class="checkout-card-progress" value="0" aria-label="Carregando dados do cartao"></progress>
+      <button id="checkout-card-submit" class="btn checkout-card-form__submit" type="submit">Pagar</button>
+    </form>`;
+
+  const forceSinglePaymentOption = () => {
+    const select = document.getElementById("checkout-card-installments");
+    if (!select) return;
+
+    let singleOption = Array.from(select.options).find((option) => option.value === "1");
+    if (!singleOption) {
+      singleOption = document.createElement("option");
+      singleOption.value = "1";
+      singleOption.textContent = "Pagamento unico";
+      select.append(singleOption);
+    }
+
+    Array.from(select.options).forEach((option) => {
+      if (option !== singleOption) option.remove();
+    });
+    singleOption.selected = true;
+    select.value = "1";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  const submitCardPayment = (formData) => {
+    showStatus("Enviando pagamento com cartao...", "loading");
+
+    return apiFetch("processPayment", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": paymentAttemptId("card", formData),
+      },
+      body: JSON.stringify({
+        formData,
+        buyer: getBuyerData(),
+        cartItems: checkoutState.items.map((item) => ({ id: item.id, qty: item.qty })),
+        shipping: buildShippingPayload(),
+      }),
+    })
+      .then(async (response) => {
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(payload.error || "Nao foi possivel processar o pagamento.");
+        }
+        return payload;
+      })
+      .then((payload) => {
+        const meta = buildPaymentMeta(payload);
+        if (payload.status === "approved") {
+          showApprovedPayment(payload);
+          return;
+        }
+
+        if (failedPaymentStatuses.has(payload.status)) {
+          showFailedPayment(payload);
+          return;
+        }
+
+        showStatus("Pagamento enviado. Aguardando a confirmacao do cartao.", "loading");
+        showResult({
+          title: "Pagamento em processamento",
+          message: "O Mercado Pago recebeu a solicitacao. Esta pagina acompanha o status automaticamente e mostrara a confirmacao assim que o cartao for aprovado.",
+          meta,
+          tone: "neutral",
+          showBackHome: false,
+        });
+        startPaymentStatusPolling(payload);
+      })
+      .catch((error) => {
+        showStatus(error.message || "Erro ao processar o pagamento com cartao.", "error");
+        showResult({
+          title: "Nao foi possivel concluir",
+          message: error.message || "Verifique os dados do cartao e tente novamente.",
+          tone: "error",
+          showBackHome: false,
+        });
+        throw error;
+      });
+  };
+
+  async function renderCardPaymentForm() {
     if (!cardBrickContainer) return;
     if (!checkoutState.items.length || !checkoutState.orderTotal) return;
-    if (isRenderingCardBrick) return;
-    if (cardPaymentBrickController && cardBrickRenderedAmount === checkoutState.orderTotal) {
-      showStatus("Formulario de cartao pronto. O parcelamento aparece automaticamente.", "ready");
+    if (isRenderingCardForm) return;
+    if (cardFormController && cardFormRenderedAmount === checkoutState.orderTotal) {
+      showStatus("Formulario do cartao pronto para pagamento unico.", "ready");
       return;
     }
 
@@ -508,132 +869,82 @@
     hideResult();
     updatePaymentUi();
     showStatus("Carregando formulario do cartao...", "loading");
-    isRenderingCardBrick = true;
+    isRenderingCardForm = true;
 
     try {
-      await ensureMercadoPago();
-      await unmountCardBrick();
+      const mp = await ensureMercadoPago();
+      await unmountCardForm();
+      cardBrickContainer.innerHTML = cardFormMarkup();
 
-      cardBrickMountId = `cardPaymentBrick_mount_${Date.now()}`;
-      cardBrickContainer.innerHTML = `<div id="${cardBrickMountId}"></div>`;
+      const buyer = getBuyerData();
+      document.getElementById("checkout-cardholder-name").value = buyer.fullName || "";
+      document.getElementById("checkout-card-identification-number").value = normalizeDigits(buyer.cpf || "");
+      document.getElementById("checkout-cardholder-email").value = buyer.email || "";
 
-      const settings = {
-        initialization: {
-          amount: checkoutState.orderTotal,
-        },
-        customization: {
-          paymentMethods: {
-            maxInstallments: 12,
-            minInstallments: 1,
-          },
-          visual: {
-            style: {
-              theme: "flat",
-              customVariables: {
-                baseColor: "#98743b",
-                baseColorFirstVariant: "#c8a45d",
-                baseColorSecondVariant: "#6f562b",
-                buttonTextColor: "#fbfaf7",
-                textPrimaryColor: "#151311",
-                textSecondaryColor: "rgba(21,19,17,.68)",
-                inputBackgroundColor: "#fffdfa",
-                formBackgroundColor: "#ffffff",
-                outlinePrimaryColor: "rgba(21,19,17,.14)",
-                outlineSecondaryColor: "rgba(21,19,17,.08)",
-                borderRadiusSmall: "14px",
-                borderRadiusMedium: "18px",
-                borderRadiusLarge: "22px",
-                fontSizeSmall: "14px",
-                fontSizeMedium: "16px",
-                fontSizeLarge: "18px",
-                fontWeightSemiBold: "600",
-              },
-            },
-          },
+      const installmentsSelect = document.getElementById("checkout-card-installments");
+      installmentOptionsObserver = new MutationObserver(forceSinglePaymentOption);
+      installmentOptionsObserver.observe(installmentsSelect, { childList: true, subtree: true });
+      forceSinglePaymentOption();
+
+      cardFormController = mp.cardForm({
+        amount: String(checkoutState.orderTotal),
+        iframe: true,
+        form: {
+          id: "checkout-card-form",
+          cardNumber: { id: "checkout-card-number", placeholder: "1234 1234 1234 1234" },
+          expirationDate: { id: "checkout-card-expiration", placeholder: "MM/AA" },
+          securityCode: { id: "checkout-card-security", placeholder: "Ex.: 123" },
+          cardholderName: { id: "checkout-cardholder-name", placeholder: "Nome completo" },
+          issuer: { id: "checkout-card-issuer", placeholder: "Banco emissor" },
+          installments: { id: "checkout-card-installments", placeholder: "Pagamento unico" },
+          identificationType: { id: "checkout-card-identification-type", placeholder: "Documento" },
+          identificationNumber: { id: "checkout-card-identification-number", placeholder: "000.000.000-00" },
+          cardholderEmail: { id: "checkout-cardholder-email", placeholder: "voce@email.com" },
         },
         callbacks: {
-          onReady: () => {
-            showStatus("Formulario de cartao pronto. O parcelamento aparece automaticamente.", "ready");
+          onFormMounted: (error) => {
+            if (error) {
+              showStatus("Nao foi possivel carregar o formulario do cartao.", "error");
+              console.error(error);
+              return;
+            }
+            forceSinglePaymentOption();
+            showStatus("Formulario do cartao pronto para pagamento unico.", "ready");
           },
-          onSubmit: (formData) => {
+          onSubmit: async (event) => {
+            event.preventDefault();
             if (!validateBuyerForm()) return Promise.reject(new Error("Dados do comprador invalidos."));
             if (!validateShipping()) return Promise.reject(new Error("Frete nao calculado."));
-
-            showStatus("Enviando pagamento com cartao...", "loading");
-
-            return apiFetch("processPayment", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "X-Idempotency-Key": paymentAttemptId("card", formData),
-              },
-              body: JSON.stringify({
-                formData,
-                buyer: getBuyerData(),
-                cartItems: checkoutState.items.map((item) => ({ id: item.id, qty: item.qty })),
-                shipping: {
-                  mode: checkoutState.shippingMode,
-                  zip: checkoutState.shippingZip,
+            const data = cardFormController.getCardFormData();
+            const formData = {
+              token: data.token,
+              issuer_id: data.issuerId,
+              payment_method_id: data.paymentMethodId,
+              transaction_amount: Number(data.amount),
+              installments: 1,
+              payer: {
+                email: data.cardholderEmail,
+                identification: {
+                  type: data.identificationType,
+                  number: data.identificationNumber,
                 },
-              }),
-            })
-              .then(async (response) => {
-                const payload = await response.json().catch(() => ({}));
-                if (!response.ok) {
-                  throw new Error(payload.error || "Nao foi possivel processar o pagamento.");
-                }
-                return payload;
-              })
-              .then((payload) => {
-                const meta = buildPaymentMeta(payload);
-                if (payload.status === "approved") {
-                  syncCartUi();
-                  showStatus("Pagamento aprovado. Pedido concluido com sucesso.", "success");
-                  showResult({
-                    title: "Pagamento aprovado",
-                    message: "Seu pagamento foi aprovado e o carrinho foi limpo neste navegador.",
-                    meta,
-                    tone: "success",
-                    showBackHome: true,
-                  });
-                  return;
-                }
-
-                showStatus("Pagamento enviado. Confira o resultado e acompanhe o status.", "success");
-                showResult({
-                  title: "Pagamento em processamento",
-                  message: "O Mercado Pago recebeu a solicitacao e retornou um status inicial para o pedido.",
-                  meta,
-                  tone: "neutral",
-                  showBackHome: false,
-                });
-              })
-              .catch((error) => {
-                showStatus(error.message || "Erro ao processar o pagamento com cartao.", "error");
-                showResult({
-                  title: "Nao foi possivel concluir",
-                  message: error.message || "Verifique os dados do cartao e tente novamente.",
-                  meta: "",
-                  tone: "error",
-                  showBackHome: false,
-                });
-                throw error;
-              });
+              },
+            };
+            return submitCardPayment(formData);
           },
-          onError: (error) => {
-            showStatus(error?.message || "O formulario do cartao encontrou um erro.", "error");
-            console.error(error);
+          onFetching: () => {
+            const progress = cardBrickContainer.querySelector(".checkout-card-progress");
+            progress?.removeAttribute("value");
+            return () => progress?.setAttribute("value", "0");
           },
         },
-      };
-
-      cardPaymentBrickController = await bricksBuilder.create("cardPayment", cardBrickMountId, settings);
-      cardBrickRenderedAmount = checkoutState.orderTotal;
+      });
+      cardFormRenderedAmount = checkoutState.orderTotal;
     } catch (error) {
-      await unmountCardBrick();
+      await unmountCardForm();
       throw error;
     } finally {
-      isRenderingCardBrick = false;
+      isRenderingCardForm = false;
     }
   }
 
@@ -643,12 +954,12 @@
     updatePaymentUi();
 
     if (method === "pix") {
-      await unmountCardBrick();
+      await unmountCardForm();
       showStatus("Clique em gerar Pix para mostrar o QR Code imediatamente.", "ready");
       return;
     }
 
-    await renderCardPaymentBrick();
+    await renderCardPaymentForm();
   };
 
   async function calculateShipping() {
@@ -665,43 +976,52 @@
       return;
     }
 
-    checkoutState.shippingMode = "delivery";
-    checkoutState.shippingZip = zip;
+    clearShippingQuote();
+    renderSummary();
+    const revision = shippingQuoteRevision;
     setShippingFeedback("Calculando frete...", "loading");
 
-    const response = await apiFetch("shippingQuote", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        zip,
-        cartItems: checkoutState.items.map((item) => ({ id: item.id, qty: item.qty })),
-      }),
-    });
-
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      throw new Error(payload.error || "Nao foi possivel calcular o frete agora.");
+    let payload;
+    try {
+      const response = await apiFetch("shippingQuote", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          zip,
+          cartItems: checkoutState.items.map((item) => ({ id: item.id, qty: item.qty })),
+        }),
+      });
+      payload = await response.json().catch(() => ({}));
+      if (!response.ok || !(Number(payload.amount) > 0)) {
+        throw new Error(payload.error || "Nao foi possivel calcular o frete agora.");
+      }
+    } catch (error) {
+      if (revision === shippingQuoteRevision) throw error;
+      return;
     }
 
-    checkoutState.shippingAmount = Number(payload.amount || 0);
-    checkoutState.shippingLabel = payload.serviceLabel || money.format(checkoutState.shippingAmount);
+    if (revision !== shippingQuoteRevision) return;
+
     checkoutState.shippingZip = zip;
-    renderSummary();
-    updateShippingModeUi();
-    const optionsText = Array.isArray(payload.options) && payload.options.length
-      ? ` Opcoes: ${payload.options.map((option) => `${option.code} ${money.format(option.amount)}`).join(" | ")}.`
-      : "";
-    setShippingFeedback(
-      `${payload.serviceLabel}: ${money.format(payload.amount)}. Prazo estimado: ${payload.estimate}.${optionsText}`,
-      "success"
-    );
-    showStatus("Frete calculado e total atualizado no pedido.", "ready");
-
-    if (checkoutState.currentStage === "payment" && checkoutState.paymentMethod === "card") {
-      await renderCardPaymentBrick();
+    if (payload.serviceSelectionEnabled && Array.isArray(payload.options)) {
+      shippingOptions = payload.options;
     }
+    shippingServiceSelect.replaceChildren(
+      ...shippingOptions.map((option) =>
+        new Option(`${option.serviceLabel} · ${money.format(option.amount)} · ${option.estimate}`, option.code),
+      ),
+    );
+    shippingServices.hidden = shippingOptions.length < 2;
+    const selected = shippingOptions.find((option) => option.code === payload.serviceCode);
+    shippingServiceSelect.value = selected?.code || "";
+    applyShippingService(selected || {
+      code: payload.serviceCode,
+      amount: payload.amount,
+      serviceLabel: payload.serviceLabel,
+      estimate: payload.estimate,
+    });
   }
 
   async function createPixPayment() {
@@ -724,16 +1044,21 @@
         },
         buyer: getBuyerData(),
         cartItems: checkoutState.items.map((item) => ({ id: item.id, qty: item.qty })),
-        shipping: {
-          mode: checkoutState.shippingMode,
-          zip: checkoutState.shippingZip,
-        },
+        shipping: buildShippingPayload(),
       }),
     });
 
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
       throw new Error(payload.error || "Nao foi possivel gerar o Pix agora.");
+    }
+    if (payload.status === "approved") {
+      showApprovedPayment(payload);
+      return;
+    }
+    if (failedPaymentStatuses.has(payload.status)) {
+      showFailedPayment(payload);
+      return;
     }
     showStatus(
       isTestMode
@@ -751,6 +1076,7 @@
       tone: isTestMode ? "warning" : "neutral",
       showBackHome: false,
     });
+    startPaymentStatusPolling(payload);
   }
 
   async function initCheckout() {
@@ -813,17 +1139,12 @@
     const input = event.target.closest('input[name="shippingMode"]');
     if (!input) return;
 
+    checkoutState.shippingMode = input.value;
+    clearShippingQuote();
     if (input.value === "pickup") {
-      checkoutState.shippingMode = "pickup";
-      checkoutState.shippingAmount = 0;
-      checkoutState.shippingLabel = "Retirada no salao";
-      checkoutState.shippingZip = "";
       if (shippingZipInput) shippingZipInput.value = "";
       setShippingFeedback("Voce escolheu retirar no salao. Nao ha cobranca de frete.", "ready");
     } else {
-      checkoutState.shippingMode = "delivery";
-      checkoutState.shippingAmount = 0;
-      checkoutState.shippingLabel = "Calcule o frete";
       setShippingFeedback("Digite o CEP e clique em calcular frete.", "neutral");
     }
 
@@ -831,7 +1152,19 @@
     updateShippingModeUi();
 
     if (checkoutState.currentStage === "payment" && checkoutState.paymentMethod === "card") {
-      await renderCardPaymentBrick();
+      await renderCardPaymentForm();
+    }
+  });
+
+  document.addEventListener("becker:cart-change", () => {
+    clearShippingQuote();
+    renderSummary();
+    if (!checkoutState.items.length) return;
+    if (checkoutState.shippingMode === "delivery") {
+      setShippingFeedback("Carrinho alterado. Calcule o frete novamente.", "neutral");
+      if (checkoutState.currentStage === "payment") void goToStage("shipping");
+    } else if (checkoutState.currentStage === "payment" && checkoutState.paymentMethod === "card") {
+      void renderCardPaymentForm();
     }
   });
 
@@ -862,7 +1195,6 @@
       showResult({
         title: "Nao foi possivel gerar o Pix",
         message: error.message || "Verifique os dados informados e tente novamente.",
-        meta: "",
         tone: "error",
         showBackHome: false,
       });

@@ -1,0 +1,17 @@
+.agents
+.codex-backups
+.codex-presentation-work
+.git
+.vercel
+backend
+_frontend_backup_2026-07-08
+_local
+**/node_modules
+*.log
+.env
+.env.*
+*.local.*
+PACOTE-GITHUB-CLOUDFLARE
+tmp
+output
+.pnpm-store

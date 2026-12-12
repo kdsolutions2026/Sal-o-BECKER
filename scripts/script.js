@@ -1,16 +1,19 @@
 ﻿const productsRaw = [
   {
-    id: "pagamento-teste-1-real",
-    name: "Teste de pagamento - R$ 1,00",
-    category: "Teste de checkout",
-    price: 1,
+    id: "cha-allevo-becker",
+    name: "Chá Allevo Becker",
+    category: "Chás",
+    price: null,
+    priceLabel: "Produto indisponível",
+    unavailable: true,
+    hiddenFromCatalog: true,
     oldPrice: 0,
-    rating: 5,
-    reviews: 1,
-    image: "assets/img/brand/becker-wordmark-oficial.png",
-    description: "Produto temporario criado exclusivamente para validar o fluxo de pagamento da Loja Becker.",
-    benefits: ["Pagamento real", "Valor controlado", "Uso temporario"],
-    tip: "Este item nao representa um produto fisico e sera removido depois da validacao do checkout."
+    rating: 0,
+    reviews: 0,
+    image: "assets/products/catalog/optimized/cha-allevo-becker-clean.png.webp",
+    description: "Blend leve e suave de funcho, cravo, canela, carqueja-doce e gengibre, ideal para uma pausa de conforto após as refeições.",
+    benefits: ["15 sachês", "Sem cafeína", "Sem glúten", "Blend de especiarias"],
+    tip: "Eu gosto do Chá Allevo para aquele momento de pausa depois das refeições. O blend de especiarias é leve e aromático; preparo um sachê em 200 ml de água e deixo em infusão por quatro minutos."
   },
   {
     id: "lanza-trauma-treatment",
@@ -20,65 +23,23 @@
     oldPrice: 0,
     rating: 4.9,
     reviews: 51,
-    image: "assets/products/catalog/lanza-trauma-treatment.webp",
+    image: "assets/products/catalog/optimized/lanza-trauma-treatment-clean.png.webp",
     description: "Leave-in condicionante para cabelos sensibilizados por coloraÃƒÂ§ÃƒÂ£o, mechas ou processos quÃƒÂ­micos.",
     benefits: ["ReparaÃƒÂ§ÃƒÂ£o", "Maciez", "Elasticidade", "ProteÃƒÂ§ÃƒÂ£o UV"],
     tip: "Eu gosto dele para cabelos que perderam toque e resistÃƒÂªncia depois da cor. Use uma pequena quantidade no comprimento e pontas antes da escova ou deixe secar naturalmente para manter o fio mais alinhado e protegido."
   },
   {
-    id: "lanza-healing-curls-conditioner",
-    name: "L'Anza Healing Curls Conditioner",
-    category: "Condicionador",
-    price: null,
-    priceLabel: "Consultar valor",
-    oldPrice: 0,
-    rating: 4.8,
-    reviews: 24,
-    image: "assets/products/catalog/lanza-healing-curls-conditioner.webp",
-    description: "Condicionador para definiÃƒÂ§ÃƒÂ£o, emoliÃƒÂªncia e cuidado de cabelos cacheados ou ondulados.",
-    benefits: ["DefiniÃƒÂ§ÃƒÂ£o", "EmoliÃƒÂªncia", "Maciez", "Cachos"],
-    tip: "Indico para quem quer cachos mais definidos sem perder movimento. Aplique no comprimento apÃƒÂ³s o shampoo, desembarace com delicadeza e enxÃƒÂ¡gue bem para manter leveza."
-  },
-  {
-    id: "lanza-colorcare-shampoo",
-    name: "L'Anza Healing ColorCare Shampoo",
-    category: "Shampoo",
-    price: null,
-    priceLabel: "Consultar valor",
-    oldPrice: 0,
-    rating: 4.8,
-    reviews: 29,
-    image: "assets/products/catalog/lanza-colorcare-shampoo.webp",
-    description: "Shampoo para cabelos coloridos, indicado para preservar a cor e manter o fio com toque limpo e suave.",
-    benefits: ["Cor preservada", "Limpeza suave", "Brilho", "Cabelos coloridos"],
-    tip: "Ãƒâ€° uma boa escolha para quem faz coloraÃƒÂ§ÃƒÂ£o ou tonalizaÃƒÂ§ÃƒÂ£o e quer prolongar o brilho. Use nas lavagens de rotina e evite ÃƒÂ¡gua muito quente para preservar ainda mais a cor."
-  },
-  {
     id: "sh-rd-protein-cream",
     name: "SH-RD Protein Cream",
     category: "Tratamento",
-    price: 249.9,
+    price: 280,
     oldPrice: 0,
     rating: 4.8,
     reviews: 37,
-    image: "assets/products/catalog/sh-rd-protein-cream.webp",
+    image: "assets/products/catalog/optimized/sh-rd-protein-cream-clean.png.webp",
     description: "Leave-in de tratamento para reparaÃƒÂ§ÃƒÂ£o, restauraÃƒÂ§ÃƒÂ£o e revitalizaÃƒÂ§ÃƒÂ£o dos fios.",
     benefits: ["ReparaÃƒÂ§ÃƒÂ£o", "NutriÃƒÂ§ÃƒÂ£o", "Controle de frizz", "Brilho"],
-    tip: "Uso quando o cabelo precisa de acabamento mais polido. Uma pequena quantidade jÃƒÂ¡ ajuda a reduzir frizz e entregar brilho, principalmente em fios ressecados ou com quÃƒÂ­mica."
-  },
-  {
-    id: "redken-all-soft-shampoo",
-    name: "Redken All Soft Shampoo",
-    category: "Shampoo",
-    price: null,
-    priceLabel: "Consultar valor",
-    oldPrice: 0,
-    rating: 4.8,
-    reviews: 22,
-    image: "assets/products/catalog/redken-all-soft-shampoo.webp",
-    description: "Shampoo hidratante para cabelos secos, frÃƒÂ¡geis ou com toque ÃƒÂ¡spero.",
-    benefits: ["HidrataÃƒÂ§ÃƒÂ£o", "Maciez", "Toque sedoso", "Cabelo seco"],
-    tip: "Recomendo para quem sente o fio sem maleabilidade. Ele entra muito bem na rotina de cabelos secos, alternando com tratamentos profissionais quando o fio precisa de mais disciplina."
+    tip: "A SH-RD é minha predileta, mudou a minha vida e é um produto que eu não vivo sem. Uso essa proteína em creme para finalizar, aplicando uma pequena quantidade no cabelo seco. Ela reduz a aspereza e o frizz, deixa um toque acetinado e ajuda a devolver força e resistência aos fios. Para mim, é como o whey protein do cabelo: indispensável na finalização."
   },
   {
     id: "kerastase-nutritive-bain-satin",
@@ -89,7 +50,7 @@
     oldPrice: 0,
     rating: 4.9,
     reviews: 35,
-    image: "assets/products/catalog/kerastase-nutritive-bain-satin.webp?v=20260703a",
+    image: "assets/products/catalog/optimized/kerastase-nutritive-bain-satin-clean.png.webp",
     description: "Shampoo hidratante da linha Nutritive para cabelos secos.",
     benefits: ["NutriÃƒÂ§ÃƒÂ£o", "HidrataÃƒÂ§ÃƒÂ£o", "Cabelo seco", "Brilho"],
     tip: "Gosto para quem precisa de uma limpeza confortÃƒÂ¡vel, sem deixar o cabelo rÃƒÂ­gido. Massageie o couro cabeludo e deixe a espuma escorrer para o comprimento."
@@ -103,7 +64,7 @@
     oldPrice: 0,
     rating: 4.9,
     reviews: 27,
-    image: "assets/products/catalog/kerastase-chroma-bain-respect.webp?v=20260703a",
+    image: "assets/products/catalog/optimized/kerastase-chroma-bain-respect-clean.png.webp",
     description: "Shampoo hidratante protetor para cabelos coloridos, sensibilizados ou danificados.",
     benefits: ["ProteÃƒÂ§ÃƒÂ£o da cor", "HidrataÃƒÂ§ÃƒÂ£o", "Cabelos coloridos", "Sensibilidade"],
     tip: "Ãƒâ€° uma das escolhas que eu indicaria para manter a cor bonita entre as visitas ao salÃƒÂ£o. Use com ÃƒÂ¡gua morna e finalize com mÃƒÂ¡scara ou condicionador da rotina."
@@ -117,7 +78,7 @@
     oldPrice: 0,
     rating: 4.9,
     reviews: 31,
-    image: "assets/products/catalog/kerastase-chroma-masque.webp?v=20260703a",
+    image: "assets/products/catalog/optimized/kerastase-chroma-masque-clean.png.webp",
     description: "MÃƒÂ¡scara para cabelos coloridos sensibilizados ou danificados, mÃƒÂ©dios a grossos.",
     benefits: ["MÃƒÂ¡scara", "Cor", "Porosidade", "Cabelo sensibilizado"],
     tip: "Gosto dela quando o cabelo colorido precisa de mais corpo e preenchimento. Use uma vez por semana ou conforme orientaÃƒÂ§ÃƒÂ£o, sempre retirando o excesso de ÃƒÂ¡gua antes da aplicaÃƒÂ§ÃƒÂ£o."
@@ -131,7 +92,7 @@
     oldPrice: 0,
     rating: 4.8,
     reviews: 26,
-    image: "assets/products/catalog/wella-ultimate-luxe-oil.webp",
+    image: "assets/products/catalog/optimized/wella-ultimate-luxe-oil-clean.png.webp",
     description: "Ãƒâ€œleo reconstrutor para todos os tipos de cabelo, com acabamento luminoso.",
     benefits: ["Brilho", "FinalizaÃƒÂ§ÃƒÂ£o", "Ãƒâ€mega-9", "Todos os fios"],
     tip: "Indico uma ou duas gotas no comprimento e pontas apÃƒÂ³s a finalizaÃƒÂ§ÃƒÂ£o. Ele ajuda muito no brilho e na sensaÃƒÂ§ÃƒÂ£o de cabelo bem cuidado, sem exagerar na quantidade."
@@ -140,14 +101,27 @@
     id: "anazoe-oleo-argan",
     name: "Ãƒâ€œleo de Argan Anazoe",
     category: "Ãƒâ€œleos Anazoe",
-    price: 79.9,
+    price: 75,
     oldPrice: 0,
     rating: 4.7,
     reviews: 28,
-    image: "assets/products/catalog/anazoe-oleo-argan.webp",
+    image: "assets/products/catalog/optimized/anazoe-oleo-argan-clean.png.webp",
     description: "Ãƒâ€œleo vegetal para brilho, maciez, pontas ressecadas e umectaÃƒÂ§ÃƒÂ£o.",
     benefits: ["Brilho", "Maciez", "Pontas", "UmectaÃƒÂ§ÃƒÂ£o"],
     tip: "Gosto dele para pontas opacas e ressecadas. Use em pequena quantidade como finalizador ou em umectaÃƒÂ§ÃƒÂ£o antes da lavagem, sempre evitando excesso na raiz."
+  },
+  {
+    id: "anazoe-oleo-girassol",
+    name: "Óleo de Girassol Anazoe",
+    category: "Óleos Anazoe",
+    price: 50,
+    oldPrice: 0,
+    rating: 0,
+    reviews: 0,
+    image: "assets/products/catalog/optimized/anazoe-oleo-girassol-hq.png.webp",
+    description: "Óleo vegetal de girassol para umectação, maciez e brilho de cabelos ressecados.",
+    benefits: ["Maciez", "Brilho", "Umectação", "Pontas"],
+    tip: "Comece com poucas gotas no comprimento e nas pontas para dar maciez e brilho sem pesar. Para umectação, respeite o modo de uso indicado no rótulo."
   },
   {
     id: "anazoe-oleo-ricino",
@@ -157,7 +131,7 @@
     oldPrice: 0,
     rating: 4.8,
     reviews: 33,
-    image: "assets/products/catalog/anazoe-oleo-ricino.webp",
+    image: "assets/products/catalog/optimized/anazoe-oleo-ricino-clean.png.webp",
     description: "Ãƒâ€œleo vegetal de alto poder nutritivo para fios, cÃƒÂ­lios, sobrancelhas e ÃƒÂ¡reas ressecadas.",
     benefits: ["NutriÃƒÂ§ÃƒÂ£o", "CÃƒÂ­lios", "Sobrancelhas", "UmectaÃƒÂ§ÃƒÂ£o"],
     tip: "Ele ÃƒÂ© mais denso, entÃƒÂ£o a quantidade precisa ser pequena. Indico para nutriÃƒÂ§ÃƒÂ£o pontual e rituais de umectaÃƒÂ§ÃƒÂ£o, principalmente quando o fio estÃƒÂ¡ muito ressecado."
@@ -170,7 +144,7 @@
     oldPrice: 0,
     rating: 4.8,
     reviews: 30,
-    image: "assets/products/catalog/anazoe-oleo-abacate.webp",
+    image: "assets/products/catalog/optimized/anazoe-oleo-abacate-clean.png.webp",
     description: "Ãƒâ€œleo vegetal para maciez, reduÃƒÂ§ÃƒÂ£o de ressecamento e cuidado de cabelos cacheados, crespos e barbas.",
     benefits: ["Maciez", "Cachos", "Barba", "Ressecamento"],
     tip: "Gosto para fios mais secos, cacheados ou crespos. Use em umectaÃƒÂ§ÃƒÂ£o ou misture algumas gotas no tratamento quando o cabelo estiver pedindo mais nutriÃƒÂ§ÃƒÂ£o."
@@ -179,11 +153,11 @@
     id: "anazoe-oleo-rosa-mosqueta",
     name: "Ãƒâ€œleo de Rosa Mosqueta Anazoe",
     category: "Ãƒâ€œleos Anazoe",
-    price: 89.9,
+    price: 75,
     oldPrice: 0,
     rating: 4.9,
     reviews: 46,
-    image: "assets/products/catalog/anazoe-oleo-rosa-mosqueta.webp",
+    image: "assets/products/catalog/optimized/anazoe-oleo-rosa-mosqueta-clean.png.webp",
     description: "Ãƒâ€œleo vegetal para pele e cabelo, com foco em hidrataÃƒÂ§ÃƒÂ£o, maciez e cuidado antioxidante.",
     benefits: ["HidrataÃƒÂ§ÃƒÂ£o", "Pele", "Cabelo", "Antioxidante"],
     tip: "Ãƒâ€° uma opÃƒÂ§ÃƒÂ£o delicada para quem quer cuidado multifuncional. No cabelo, use pouco nas pontas; na pele, aplique conforme orientaÃƒÂ§ÃƒÂ£o e sempre observe a resposta da sua pele."
@@ -316,11 +290,27 @@ const save = () => {
   localStorage.setItem("becker:wishlist", JSON.stringify(state.wishlist));
 };
 
+const removeUnavailableSavedProducts = () => {
+  const cart = state.cart.filter((entry) => {
+    const product = byId(entry.id);
+    return product && !product.unavailable;
+  });
+  const wishlist = state.wishlist.filter((id) => {
+    const product = byId(id);
+    return product && !product.unavailable;
+  });
+
+  if (cart.length === state.cart.length && wishlist.length === state.wishlist.length) return;
+  state.cart = cart;
+  state.wishlist = wishlist;
+  save();
+};
+
+removeUnavailableSavedProducts();
+
 const hasPrice = (product) => Number(product.price || 0) > 0;
 const productPrice = (product) => product.priceLabel || (hasPrice(product) ? money.format(product.price) : "Consultar valor");
 const formatRating = (value) => Number(value || 0).toFixed(1).replace(".", ",");
-const productInstallments = (product) =>
-  hasPrice(product) ? `3x de ${money.format(Number(product.price || 0) / 3)} sem juros` : "Consulte as condiÃ§Ãµes com a equipe";
 const productFulfillment = (product) =>
   hasPrice(product) ? "Retirada no salÃ£o ou envio local combinado" : "Atendimento e reserva pelo WhatsApp";
 
@@ -382,7 +372,6 @@ const productListCard = (product) => `
       <div class="benefit-list">${product.benefits.slice(0, 3).map((benefit) => `<span>${benefit}</span>`).join("")}</div>
       <div class="product-purchase">
         <div class="price"><strong>${productPrice(product)}</strong>${product.oldPrice ? `<del>${money.format(product.oldPrice)}</del>` : ""}</div>
-        <p class="product-installment">${productInstallments(product)}</p>
         <p class="product-shipping">${productFulfillment(product)}</p>
       </div>
       <div class="product-card-actions">

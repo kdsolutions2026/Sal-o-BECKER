@@ -14,6 +14,13 @@ type PaymentFormData = Record<string, unknown>;
 type ShippingInput = {
   mode?: string;
   zip?: string;
+  serviceCode?: string;
+  street?: string;
+  number?: string;
+  neighborhood?: string;
+  city?: string;
+  state?: string;
+  complement?: string;
 };
 
 type LogisticsProduct = {
@@ -73,6 +80,55 @@ export function normalizeDigits(value: unknown) {
 
 export function normalizeString(value: unknown) {
   return String(value || "").trim();
+}
+
+export function isValidEmail(value: unknown) {
+  const email = normalizeString(value);
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function normalizeAddressText(value: unknown) {
+  return normalizeString(value).replace(/\s+/g, " ");
+}
+
+export function normalizeShippingAddress(shipping: ShippingInput = {}) {
+  const mode = normalizeString(shipping?.mode) === "delivery" ? "delivery" : "pickup";
+  if (mode === "pickup") {
+    return {
+      mode,
+      zip: "",
+      street: "",
+      number: "",
+      neighborhood: "",
+      city: "",
+      state: "",
+      complement: "",
+    };
+  }
+
+  return {
+    mode,
+    zip: normalizeDigits(shipping?.zip),
+    street: normalizeAddressText(shipping?.street),
+    number: normalizeAddressText(shipping?.number),
+    neighborhood: normalizeAddressText(shipping?.neighborhood),
+    city: normalizeAddressText(shipping?.city),
+    state: normalizeAddressText(shipping?.state).toUpperCase(),
+    complement: normalizeAddressText(shipping?.complement),
+  };
+}
+
+export function isValidShippingAddress(shipping: ShippingInput = {}) {
+  const address = normalizeShippingAddress(shipping);
+  if (address.mode === "pickup") return true;
+
+  return address.zip.length === 8 &&
+    address.street.length >= 2 && address.street.length <= 120 &&
+    address.number.length >= 1 && address.number.length <= 20 &&
+    address.neighborhood.length >= 2 && address.neighborhood.length <= 80 &&
+    address.city.length >= 2 && address.city.length <= 80 &&
+    /^[A-Z]{2}$/.test(address.state) &&
+    address.complement.length <= 120;
 }
 
 function isRepeatedDigits(value: string) {
@@ -217,12 +273,12 @@ export function normalizeCartItems(input: CartEntry[]) {
 export function calculateShippingQuote(zip: string, cartItems: CartEntry[]) {
   const normalizedZip = normalizeDigits(zip);
   if (normalizedZip.length !== 8) {
-    throw new Error("CEP invalido para calculo de frete.");
+    throw Object.assign(new Error("CEP invalido para calculo de frete."), { status: 400 });
   }
 
   const items = normalizeCartItems(cartItems);
   if (!items.length) {
-    throw new Error("Carrinho vazio para calculo de frete.");
+    throw Object.assign(new Error("Carrinho vazio para calculo de frete."), { status: 400 });
   }
 
   const invalidItems = items.filter((item) =>
@@ -234,7 +290,10 @@ export function calculateShippingQuote(zip: string, cartItems: CartEntry[]) {
   );
 
   if (invalidItems.length) {
-    throw new Error("Alguns produtos ainda nao possuem dados logisticos suficientes para calcular o frete.");
+    throw Object.assign(
+      new Error("Alguns produtos ainda nao possuem dados logisticos suficientes para calcular o frete."),
+      { status: 400 },
+    );
   }
 
   const quantity = items.reduce((sum, item) => sum + item.qty, 0);
@@ -283,16 +342,25 @@ export function buildOrder(cartItems: CartEntry[], shipping: ShippingInput = {})
   const items = normalizeCartItems(cartItems);
   const subtotal = roundMoney(items.reduce((sum, item) => sum + item.total, 0));
   const quantity = items.reduce((sum, item) => sum + item.qty, 0);
-  const shippingMode = (shipping?.mode || "pickup") === "delivery" ? "delivery" : "pickup";
-  const shippingZip = shippingMode === "delivery" ? normalizeDigits(shipping?.zip || "") : "";
+  const shippingAddress = normalizeShippingAddress(shipping);
+  const shippingMode = shippingAddress.mode;
+  const shippingZip = shippingAddress.zip;
 
   let shippingAmount = 0;
   let shippingLabel = "Retirada no salao";
 
   if (shippingMode === "delivery") {
-    const quote = calculateShippingQuote(shipping?.zip || "", cartItems);
-    shippingAmount = quote.amount;
-    shippingLabel = quote.serviceLabel;
+    if (!isValidShippingAddress(shipping)) {
+      throw new Error("Preencha o endereco completo para entrega.");
+    }
+    const quote = calculateShippingQuote(shippingZip, cartItems);
+    const serviceCode = normalizeString(shipping.serviceCode).toUpperCase() || quote.serviceCode;
+    const selected = quote.options.find((option) => option.code === serviceCode);
+    if (!selected) {
+      throw Object.assign(new Error("Modalidade de frete indisponivel."), { status: 400 });
+    }
+    shippingAmount = selected.amount;
+    shippingLabel = selected.serviceLabel;
   }
 
   return {
@@ -302,6 +370,12 @@ export function buildOrder(cartItems: CartEntry[], shipping: ShippingInput = {})
     shippingLabel,
     shippingMode,
     shippingZip,
+    shippingStreet: shippingAddress.street,
+    shippingNumber: shippingAddress.number,
+    shippingNeighborhood: shippingAddress.neighborhood,
+    shippingCity: shippingAddress.city,
+    shippingState: shippingAddress.state,
+    shippingComplement: shippingAddress.complement,
     total: roundMoney(subtotal + shippingAmount),
     quantity,
     description: quantity === 1 ? "Pedido Becker - 1 item" : `Pedido Becker - ${quantity} itens`,
@@ -360,11 +434,11 @@ export function buildPayer(formData: PaymentFormData, buyer: Buyer = {}) {
 function inferWebhookUrl(requestUrl: string, env: Env) {
   const configured = env.MERCADO_PAGO_WEBHOOK_URL?.trim();
   if (configured) return configured;
-  return requestUrl.replace(/process-payment\/?$/, "webhook-mercadopago");
+  return new URL("/webhook-mercadopago", requestUrl).href;
 }
 
 export function generateExternalReference() {
-  return `becker-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+  return `becker-${Date.now()}-${crypto.randomUUID()}`;
 }
 
 export function buildPaymentPayload(
@@ -378,7 +452,7 @@ export function buildPaymentPayload(
   const raw = formData as any;
   const paymentMethodId = normalizeString(raw?.payment_method_id || raw?.paymentMethodId);
   if (!paymentMethodId) {
-    throw new Error("Metodo de pagamento nao informado pelo checkout.");
+    throw Object.assign(new Error("Metodo de pagamento nao informado pelo checkout."), { status: 400 });
   }
 
   const payload: Record<string, unknown> = {
@@ -395,13 +469,13 @@ export function buildPaymentPayload(
   }
 
   payload.token = normalizeString(raw?.token);
-  payload.installments = Math.max(1, Number(raw?.installments || 1));
+  payload.installments = 1;
 
   const issuerId = Number(raw?.issuer_id || raw?.issuerId || 0);
   if (issuerId > 0) payload.issuer_id = issuerId;
 
   if (!payload.token) {
-    throw new Error("Token do cartao nao foi recebido.");
+    throw Object.assign(new Error("Token do cartao nao foi recebido."), { status: 400 });
   }
 
   return payload;
@@ -420,6 +494,7 @@ export async function createMercadoPagoPayment(
   const apiBaseUrl = String(env.MERCADO_PAGO_API_BASE_URL || "https://api.mercadopago.com").replace(/\/$/, "");
   const response = await fetch(`${apiBaseUrl}/v1/payments`, {
     method: "POST",
+    signal: AbortSignal.timeout(10000),
     headers: {
       Authorization: `Bearer ${accessToken}`,
       "Content-Type": "application/json",
@@ -431,14 +506,11 @@ export async function createMercadoPagoPayment(
   const data = (await response.json().catch(() => ({}))) as Record<string, any>;
 
   if (!response.ok) {
-    const message =
-      data?.message ||
-      data?.cause?.[0]?.description ||
-      "Mercado Pago recusou a solicitacao.";
-    const error = new Error(message);
-    (error as Error & { status?: number; details?: unknown }).status = response.status;
-    (error as Error & { status?: number; details?: unknown }).details = data;
-    throw error;
+    const invalidPayment = response.status === 400 || response.status === 422;
+    const message = invalidPayment
+      ? "Mercado Pago recusou os dados do pagamento. Confira os dados e tente novamente."
+      : "Nao foi possivel concluir o pagamento agora. Tente novamente em instantes.";
+    throw Object.assign(new Error(message), { status: invalidPayment ? 422 : 502 });
   }
 
   return data;
@@ -452,6 +524,7 @@ export async function fetchMercadoPagoPayment(paymentId: string | number, env: E
 
   const apiBaseUrl = String(env.MERCADO_PAGO_API_BASE_URL || "https://api.mercadopago.com").replace(/\/$/, "");
   const response = await fetch(`${apiBaseUrl}/v1/payments/${encodeURIComponent(String(paymentId))}`, {
+    signal: AbortSignal.timeout(10000),
     headers: {
       Authorization: `Bearer ${accessToken}`,
       "Content-Type": "application/json",
@@ -461,11 +534,7 @@ export async function fetchMercadoPagoPayment(paymentId: string | number, env: E
   const data = (await response.json().catch(() => ({}))) as Record<string, any>;
 
   if (!response.ok) {
-    const message =
-      data?.message ||
-      data?.cause?.[0]?.description ||
-      "Nao foi possivel consultar o pagamento no Mercado Pago.";
-    throw new Error(message);
+    throw Object.assign(new Error("Nao foi possivel consultar o pagamento no Mercado Pago."), { status: 502 });
   }
 
   return data;

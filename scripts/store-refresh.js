@@ -1,21 +1,24 @@
 ﻿const products = [
   {
-    id: "pagamento-teste-1-real",
-    name: "Teste de pagamento - R$ 1,00",
-    category: "Teste de checkout",
-    price: 1,
-    rating: 5,
-    reviews: 1,
-    image: "assets/img/brand/becker-wordmark-oficial.png",
-    description: "Produto temporario criado exclusivamente para validar o fluxo de pagamento da Loja Becker.",
-    benefits: ["Pagamento real", "Valor controlado", "Uso temporario"],
-    idealFor: "Teste controlado do Pix, cartao, banco de pedidos e webhook do Mercado Pago.",
-    usage: "Adicione uma unidade, escolha retirada no salao e conclua somente durante o teste acompanhado.",
-    tip: "Este item nao representa um produto fisico e sera removido depois da validacao do checkout.",
-    ingredients: "Nao se aplica. Este e um item virtual e temporario para teste tecnico do checkout.",
-    ingredientsNote: "Nao enviar, separar ou despachar este item. Remover da loja apos a homologacao.",
-    seoDescription: "Item temporario de R$ 1,00 para teste tecnico do checkout da Loja Becker.",
-    isTestProduct: true
+    id: "cha-allevo-becker",
+    name: "Chá Allevo Becker",
+    category: "Chás",
+    price: null,
+    priceLabel: "Produto indisponível",
+    unavailable: true,
+    hiddenFromCatalog: true,
+    rating: 0,
+    reviews: 0,
+    image: "assets/products/catalog/optimized/cha-allevo-becker-clean.png.webp",
+    thumbnail: "assets/products/catalog/optimized/cha-allevo-becker-clean.png.webp",
+    description: "Blend leve e suave de funcho, cravo, canela, carqueja-doce e gengibre, ideal para uma pausa de conforto após as refeições.",
+    benefits: ["15 sachês", "Sem cafeína", "Sem glúten", "Blend de especiarias"],
+    idealFor: "Momentos em que se busca uma bebida quente, leve e suave após as refeições.",
+    usage: "Adicione 1 sachê de 2 g a 200 ml de água a 100 °C e deixe em infusão por 4 minutos.",
+    tip: "Eu gosto do Chá Allevo para aquele momento de pausa depois das refeições. O blend de especiarias é leve e aromático; preparo um sachê em 200 ml de água e deixo em infusão por quatro minutos.",
+    ingredients: "Funcho, cravo, canela, carqueja-doce e gengibre.",
+    ingredientsNote: "Informações transcritas da embalagem fotografada. Confira o rótulo do lote comercializado para ingredientes e alertas atualizados.",
+    seoDescription: "Chá Allevo Becker com funcho, cravo, canela, carqueja-doce e gengibre, em embalagem com 15 sachês, sem cafeína e sem glúten."
   },
   {
     id: "lanza-trauma-treatment",
@@ -24,84 +27,37 @@
     price: 340,
     rating: 4.9,
     reviews: 51,
-    image: "assets/products/catalog/lanza-trauma-treatment.webp",
+    image: "assets/products/catalog/optimized/lanza-trauma-treatment-clean.png.webp",
     description: "Leave-in condicionante para cabelos sensibilizados por coloração, mechas ou processos químicos.",
     benefits: ["Reparação", "Maciez", "Elasticidade", "Proteção UV"],
     idealFor: "Fios fragilizados, sem toque e sem resistência depois da química.",
     usage: "Aplique pequena quantidade no comprimento e pontas antes da escova ou deixe secar naturalmente.",
-    tip: "Eu gosto dele para cabelos que perderam toque e resistência depois da cor. Use uma pequena quantidade no comprimento e pontas antes da escova ou deixe secar naturalmente para manter o fio mais alinhado e protegido.",
+    tip: "O Trauma é meu leave-in predileto e um verdadeiro coringa. Meu jeito favorito de usar é aplicar nos cabelos, amassar e deixar secar naturalmente para realçar as ondas e os cachos. Também fica lindo com difusor e, para quem prefere escova, proporciona um caimento e um polimento incríveis. Além disso, tem proteção térmica e solar, dois cuidados que eu amo.",
     ingredients: "Composição cosmética profissional da linha Trauma Treatment. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Para publicação final, valide sempre a composição do lote no rótulo original antes da venda online, conforme exigência regulatória.",
     seoDescription: "Leave-in profissional para cabelos sensibilizados, com foco em reparação, maciez e proteção do fio no dia a dia."
   },
   {
-    id: "lanza-healing-curls-conditioner",
-    name: "L'Anza Healing Curls Conditioner",
-    category: "Condicionador",
-    price: 307,
-    rating: 4.8,
-    reviews: 24,
-    image: "assets/products/catalog/lanza-healing-curls-conditioner.webp",
-    description: "Condicionador para definição, emoliência e cuidado de cabelos cacheados ou ondulados.",
-    benefits: ["Definição", "Emoliência", "Maciez", "Cachos"],
-    idealFor: "Rotinas que precisam de cachos definidos sem perder movimento.",
-    usage: "Aplique no comprimento após o shampoo, desembarace com delicadeza e enxágue bem.",
-    tip: "Indico para quem quer cachos mais definidos sem perder movimento. Aplique no comprimento após o shampoo, desembarace com delicadeza e enxágue bem para manter leveza.",
-    ingredients: "Composição cosmética profissional da linha Healing Curls. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
-    ingredientsNote: "Mantenha a composição exibida alinhada à rotulagem oficial do fabricante antes de disponibilizar o produto na loja.",
-    seoDescription: "Condicionador profissional para cabelos cacheados e ondulados, com definição, maciez e emoliência."
-  },
-  {
-    id: "lanza-colorcare-shampoo",
-    name: "L'Anza Healing ColorCare Shampoo",
-    category: "Shampoo",
-    price: 312,
-    rating: 4.8,
-    reviews: 29,
-    image: "assets/products/catalog/lanza-colorcare-shampoo.webp",
-    description: "Shampoo para cabelos coloridos, indicado para preservar a cor e manter o fio com toque limpo e suave.",
-    benefits: ["Cor preservada", "Limpeza suave", "Brilho", "Cabelos coloridos"],
-    idealFor: "Quem faz coloração ou tonalização e quer manter o brilho entre as visitas ao salão.",
-    usage: "Use nas lavagens de rotina e prefira água morna para preservar melhor a cor.",
-    tip: "É uma boa escolha para quem faz coloração ou tonalização e quer prolongar o brilho. Use nas lavagens de rotina e evite água muito quente para preservar ainda mais a cor.",
-    ingredients: "Composição cosmética profissional da linha ColorCare. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
-    ingredientsNote: "A lista de ingredientes precisa acompanhar exatamente o rótulo do lote comercializado.",
-    seoDescription: "Shampoo profissional para cabelos coloridos, com limpeza suave, brilho e proteção da cor."
-  },
-  {
     id: "sh-rd-protein-cream",
     name: "N.p.p.e. Sh-rd Nutra Protein Hair Treatment",
+    checkoutName: "N.p.p.e. Sh-rd Nutra Protein Hair Treatment — 10 ml",
     category: "Tratamento",
     price: 110,
+    variants: [
+      { id: "sh-rd-protein-cream", label: "10 ml", price: 110 },
+      { id: "sh-rd-protein-cream-50ml", label: "50 ml", price: 280 }
+    ],
     rating: 4.8,
     reviews: 37,
-    image: "assets/products/catalog/sh-rd-protein-cream.png",
+    image: "assets/products/catalog/optimized/sh-rd-protein-cream-clean.png.webp",
     description: "Leave-in de tratamento para reparação, restauração e revitalização dos fios.",
     benefits: ["Reparação", "Nutrição", "Controle de frizz", "Brilho"],
     idealFor: "Fios ressecados ou com química que precisam de acabamento mais polido.",
     usage: "Aplique pequena quantidade no cabelo úmido ou seco, sempre no comprimento e pontas.",
-    tip: "Uso quando o cabelo precisa de acabamento mais polido. Uma pequena quantidade já ajuda a reduzir frizz e entregar brilho, principalmente em fios ressecados ou com química.",
+    tip: "A SH-RD é minha predileta, mudou a minha vida e é um produto que eu não vivo sem. Uso essa proteína em creme para finalizar, aplicando uma pequena quantidade no cabelo seco. Ela reduz a aspereza e o frizz, deixa um toque acetinado e ajuda a devolver força e resistência aos fios. Para mim, é como o whey protein do cabelo: indispensável na finalização.",
     ingredients: "Composição cosmética profissional da linha Protein Cream. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Para adequação regulatória, a informação exibida deve ser revisada sempre que houver mudança de formulação do fabricante.",
     seoDescription: "Tratamento leave-in profissional para reparação, nutrição, brilho e controle de frizz."
-  },
-  {
-    id: "redken-all-soft-shampoo",
-    name: "Redken All Soft Shampoo",
-    category: "Shampoo",
-    price: null,
-    priceLabel: "Consultar valor",
-    rating: 4.8,
-    reviews: 22,
-    image: "assets/products/catalog/redken-all-soft-shampoo.webp",
-    description: "Shampoo hidratante para cabelos secos, frágeis ou com toque áspero.",
-    benefits: ["Hidratação", "Maciez", "Toque sedoso", "Cabelo seco"],
-    idealFor: "Rotinas que buscam devolver maleabilidade e sensação de cabelo tratado.",
-    usage: "Massageie no couro cabeludo e deixe a espuma escorrer para o comprimento.",
-    tip: "Recomendo para quem sente o fio sem maleabilidade. Ele entra muito bem na rotina de cabelos secos, alternando com tratamentos profissionais quando o fio precisa de mais disciplina.",
-    ingredients: "Composição cosmética profissional da linha All Soft. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
-    ingredientsNote: "Confirme a composição do lote no rótulo oficial antes da publicação final na loja.",
-    seoDescription: "Shampoo profissional hidratante para cabelos secos, frágeis e com toque áspero."
   },
   {
     id: "kerastase-nutritive-bain-satin",
@@ -110,7 +66,7 @@
     price: 254,
     rating: 4.9,
     reviews: 35,
-    image: "assets/products/catalog/kerastase-nutritive-bain-satin.webp?v=20260703a",
+    image: "assets/products/catalog/optimized/kerastase-nutritive-bain-satin-clean.png.webp",
     description: "Shampoo hidratante da linha Nutritive para cabelos secos.",
     benefits: ["Nutrição", "Hidratação", "Cabelo seco", "Brilho"],
     idealFor: "Quem precisa de limpeza confortável sem deixar o cabelo rígido.",
@@ -127,12 +83,12 @@
     price: 267,
     rating: 4.9,
     reviews: 27,
-    image: "assets/products/catalog/kerastase-chroma-bain-respect.webp?v=20260703a",
+    image: "assets/products/catalog/optimized/kerastase-chroma-bain-respect-clean.png.webp",
     description: "Shampoo hidratante protetor para cabelos coloridos, sensibilizados ou danificados.",
     benefits: ["Proteção da cor", "Hidratação", "Cabelos coloridos", "Sensibilidade"],
     idealFor: "Manutenção da cor com toque confortável entre as visitas ao salão.",
     usage: "Use com água morna e finalize com máscara ou condicionador da rotina.",
-    tip: "É uma das escolhas que eu indicaria para manter a cor bonita entre as visitas ao salão. Use com água morna e finalize com máscara ou condicionador da rotina.",
+    tip: "Eu amo a linha Chroma! Ela tem uma das fragrâncias mais sofisticadas que existem — aquele verdadeiro cheiro de milionária — e é um coringa na rotina. Todo cabelo precisa equilibrar reconstrução, nutrição e hidratação, e o Bain Chroma Respect entra na etapa de hidratação. Ele limpa com suavidade, ajuda a preservar a cor e deixa os fios macios e brilhantes sem pesar. Na minha opinião, toda mulher deveria ter um Chroma para intercalar nas lavagens.",
     ingredients: "Composição cosmética profissional da linha Chroma Absolu. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "A composição informada no site deve refletir a rotulagem oficial do produto comercializado.",
     seoDescription: "Shampoo profissional para cabelos coloridos, com hidratação e proteção da cor."
@@ -144,7 +100,7 @@
     price: 532,
     rating: 4.9,
     reviews: 31,
-    image: "assets/products/catalog/kerastase-chroma-masque.webp?v=20260703a",
+    image: "assets/products/catalog/optimized/kerastase-chroma-masque-clean.png.webp",
     description: "Máscara para cabelos coloridos sensibilizados ou danificados, médios a grossos.",
     benefits: ["Máscara", "Cor", "Porosidade", "Cabelo sensibilizado"],
     idealFor: "Cabelos coloridos que precisam de mais corpo, preenchimento e rotina de tratamento.",
@@ -161,7 +117,7 @@
     price: 212,
     rating: 4.8,
     reviews: 26,
-    image: "assets/products/catalog/wella-ultimate-luxe-oil.webp",
+    image: "assets/products/catalog/optimized/wella-ultimate-luxe-oil-clean.png.webp",
     description: "Óleo reconstrutor para todos os tipos de cabelo, com acabamento luminoso.",
     benefits: ["Brilho", "Finalização", "Nutrição", "Todos os fios"],
     idealFor: "Finalização de brilho e toque de cabelo bem cuidado sem pesar.",
@@ -175,15 +131,15 @@
     id: "wella-ultimate-luxe-oil-conditioner",
     name: "Wella Ultimate Luxe Oil Condicionador de Nutrição",
     category: "Condicionador",
-    price: 212,
+    price: 296,
     rating: 4.8,
     reviews: 14,
-    image: "assets/products/catalog/wella-ultimate-luxe-oil-conditioner.png",
+    image: "assets/products/catalog/optimized/wella-ultimate-luxe-oil-conditioner-clean.png.webp",
     description: "Condicionador nutritivo para todos os tipos de cabelo, com acabamento mais macio e sedoso.",
     benefits: ["Maciez", "Nutrição", "Brilho", "Desembaraço"],
     idealFor: "Rotinas que precisam devolver toque sedoso sem pesar no comprimento.",
     usage: "Aplique após o shampoo no comprimento e pontas, deixe agir por instantes e enxágue bem.",
-    tip: "Funciona bem quando o cabelo precisa de maciez rápida no dia a dia. Eu aplicaria no comprimento, deixaria agir por pouco tempo e enxaguaria bem para manter leveza.",
+    tip: "O condicionador Ultimate Luxe Oil é perfeito para quem busca um cabelo muito bem nutrido. Sua fórmula com um blend de óleos devolve maciez, brilho e um toque mais sedoso aos fios. Para quem sente o cabelo seco, áspero ou sem vida, é uma linha que eu indico de olhos fechados.",
     ingredients: "Composição cosmética profissional da linha Ultimate Luxe Oil. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Revise a composição oficial do fabricante antes da publicação final do produto na loja.",
     seoDescription: "Condicionador profissional nutritivo com maciez, brilho e desembaraço para todos os tipos de cabelo."
@@ -192,15 +148,15 @@
     id: "wella-ultimate-luxe-shampoo",
     name: "Shampoo Wella Professionals Ultimate Luxe",
     category: "Shampoo",
-    price: 296,
+    price: 212,
     rating: 4.8,
     reviews: 12,
-    image: "assets/products/catalog/wella-ultimate-luxe-shampoo.png",
+    image: "assets/products/catalog/optimized/wella-ultimate-luxe-shampoo-clean.png.webp",
     description: "Shampoo nutritivo da linha Ultimate Luxe para limpeza suave, brilho e toque sedoso.",
     benefits: ["Limpeza suave", "Nutrição", "Brilho", "Maciez"],
     idealFor: "Rotinas que buscam limpeza confortável sem perder a sensação de cabelo nutrido.",
     usage: "Aplique no couro cabeludo e comprimento molhados, massageie até formar espuma e enxágue bem.",
-    tip: "Eu usaria como shampoo de rotina quando a ideia for limpar sem deixar o fio com toque áspero, mantendo brilho e maciez.",
+    tip: "O shampoo Ultimate Luxe Oil conquistou a mim e às minhas clientes. Seu grande diferencial é a tecnologia Metal Purifier, que ajuda a purificar os fios dos metais acumulados no dia a dia. Esse acúmulo pode contribuir para opacidade, danos e alterações na cor; por isso, na minha opinião, todo shampoo deveria oferecer esse tipo de cuidado. Além de limpar, ele prepara o cabelo para receber a nutrição da linha.",
     ingredients: "Composição cosmética profissional da linha Ultimate Luxe. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Antes da publicação definitiva, valide a composição oficial do lote no rótulo do fabricante.",
     seoDescription: "Shampoo profissional nutritivo com limpeza suave, brilho e maciez para todos os tipos de cabelo."
@@ -212,12 +168,12 @@
     price: 344,
     rating: 4.8,
     reviews: 11,
-    image: "assets/products/catalog/lanza-detangling-primer.jpg",
+    image: "assets/products/catalog/optimized/lanza-detangling-primer-clean.png.webp",
     description: "Primer leave-in para desembaraçar, fortalecer e proteger cabelos fragilizados no momento da finalização.",
     benefits: ["Desembaraço", "Força", "Proteção", "Controle de frizz"],
     idealFor: "Fios frágeis, quebradiços ou com dificuldade para pentear no dia a dia.",
     usage: "Aplique no cabelo úmido antes de desembaraçar e prossiga com a finalização desejada.",
-    tip: "Eu gosto dele quando o fio embaraça com facilidade e perde resistência. Ele ajuda a pentear com menos tração e deixa o cabelo mais preparado para escova ou secagem natural.",
+    tip: "O Primer foi uma verdadeira descoberta para mim. Meu uso favorito é no day after: quando acordo com o cabelo despenteado ou espigado e não vou lavar, borrifo nos fios, amasso para reativar as ondas e deixo secar naturalmente. Ele devolve a estrutura e a leveza sem pesar nem deixar aspecto de cabelo carregado de produto. Também é um coringa para a secagem natural ou para uma boa escova, além de oferecer proteção térmica e solar.",
     ingredients: "Composição cosmética profissional da linha Healing Strength. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Mantenha a composição exibida alinhada ao rótulo oficial do lote comercializado.",
     seoDescription: "Primer leave-in profissional para desembaraço, força, proteção e controle de frizz."
@@ -229,7 +185,7 @@
     price: 381,
     rating: 4.9,
     reviews: 18,
-    image: "assets/products/catalog/kerastase-nutritive-lait-vital.jpg?v=20260703a",
+    image: "assets/products/catalog/optimized/kerastase-nutritive-lait-vital-clean.png.webp",
     description: "Condicionador nutritivo ultraleve para cabelos secos, finos a médios, com foco em desembaraço e maciez.",
     benefits: ["Nutrição", "Maciez", "Desembaraço", "Leveza"],
     idealFor: "Cabelos secos que pedem hidratação sem perder movimento.",
@@ -246,7 +202,7 @@
     price: 211,
     rating: 4.8,
     reviews: 9,
-    image: "assets/products/catalog/paul-mitchell-clarify-shampoo-two.jpg",
+    image: "assets/products/catalog/optimized/paul-mitchell-clarify-shampoo-two-clean.png.webp",
     description: "Shampoo de limpeza profunda para remover residuos, controlar oleosidade e devolver sensacao de frescor.",
     benefits: ["Limpeza profunda", "Anti-residuos", "Frescor", "Oleosidade controlada"],
     idealFor: "Cabelos que acumulam finalizadores, oleosidade ou residuos ao longo da semana.",
@@ -263,12 +219,12 @@
     price: 261,
     rating: 4.8,
     reviews: 13,
-    image: "assets/products/catalog/paul-mitchell-tea-tree-special-shampoo.jpg",
+    image: "assets/products/catalog/optimized/paul-mitchell-tea-tree-special-shampoo-clean.png.webp",
     description: "Shampoo refrescante com tea tree para limpeza revigorante do couro cabeludo e dos fios.",
     benefits: ["Frescor", "Limpeza", "Tea tree", "Revigorante"],
     idealFor: "Quem gosta de sensação mentolada e limpeza energizante no couro cabeludo.",
     usage: "Massageie no couro cabeludo até formar espuma e enxague bem em seguida.",
-    tip: "E um shampoo que entrega sensacao fresca logo na aplicacao. Eu indicaria para quem gosta de couro cabeludo mais revigorado e de uma limpeza confortavel no dia a dia.",
+    tip: "O Tea Tree Special é um shampoo sensacional, principalmente para quem sente a raiz mais oleosa ou transpira muito no couro cabeludo, como quem treina com frequência. Ele promove uma higienização revigorante e deixa uma sensação de frescor incrível. Para clientes com dermatite seborreica, gosto dele como shampoo de alternância, sempre junto do shampoo dermatológico e conforme orientação do dermatologista — ele complementa a rotina, mas não substitui o tratamento.",
     ingredients: "Composicao cosmetica profissional da linha Tea Tree. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Use sempre a rotulagem oficial do fabricante como fonte final da composicao divulgada.",
     seoDescription: "Shampoo profissional com tea tree para frescor, limpeza revigorante e sensacao energizante."
@@ -280,12 +236,12 @@
     price: 143,
     rating: 4.7,
     reviews: 7,
-    image: "assets/products/catalog/paul-mitchell-tea-tree-body-bar.jpg",
+    image: "assets/products/catalog/optimized/paul-mitchell-tea-tree-body-bar-clean.png.webp",
     description: "Barra corporal com tea tree para limpeza prática, sensação refrescante e uso diário.",
     benefits: ["Corpo", "Frescor", "Tea tree", "Limpeza prática"],
     idealFor: "Quem quer uma opção refrescante para banho e rotina corporal.",
     usage: "Aplique sobre a pele úmida durante o banho, massageie suavemente e enxágue.",
-    tip: "É uma opção interessante para quem gosta de banho com sensação mais fresca. Eu usaria no dia a dia, sempre observando a resposta da pele.",
+    tip: "Para mim, esse é o sabonete perfeito para quem treina. Sua espuma rica limpa profundamente, ajudando a remover o suor e o excesso de oleosidade sem deixar a pele com sensação áspera. O tea tree proporciona um frescor revigorante que permanece depois do banho. É a escolha ideal para sair do treino com a pele limpa, renovada e refrescada.",
     ingredients: "Composicao cosmetica profissional da linha Clarify. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Confirme a composição do lote no rótulo oficial antes da publicação final na loja.",
     seoDescription: "Barra corporal profissional com tea tree para limpeza prática e sensação refrescante."
@@ -297,12 +253,12 @@
     price: 150,
     rating: 4.9,
     reviews: 10,
-    image: "assets/products/catalog/tangle-teezer-detangling-hairbrush.jpg",
+    image: "assets/products/catalog/optimized/tangle-teezer-detangling-hairbrush-clean.png.webp",
     description: "Escova desembaraçante para fios finos e frágeis, criada para reduzir quebra e puxões ao pentear.",
     benefits: ["Desembaraço", "Menos quebra", "Fios frágeis", "Uso diário"],
     idealFor: "Quem quer pentear o cabelo com mais conforto e menos tração nos fios.",
     usage: "Use no cabelo seco ou úmido, começando pelas pontas e subindo gradualmente para a raiz.",
-    tip: "Gosto desse tipo de escova para reduzir puxões, especialmente em fios finos ou sensíveis. Vale começar pelas pontas e subir aos poucos para evitar quebra.",
+    tip: "A Tangle Teezer é aquela compra necessária. Na minha opinião, todos os cabelos deveriam ser desembaraçados com ela, principalmente quando estão molhados, fase em que os fios ficam mais elásticos e vulneráveis à quebra. Suas cerdas foram desenvolvidas para deslizar com menos tração, ajudando a reduzir puxões e rompimentos. Vai desembaraçar o cabelo? É ela, é ela, é ela!",
     ingredients: "Acessório profissional para cuidado capilar. Consulte a embalagem do fabricante para instruções e composição do material.",
     ingredientsNote: "Mantenha nome, modelo e características alinhados às informações oficiais da embalagem do produto comercializado.",
     seoDescription: "Escova profissional desembaraçante para fios finos e frágeis, com menos quebra e mais conforto ao pentear."
@@ -314,12 +270,12 @@
     price: 150,
     rating: 4.8,
     reviews: 9,
-    image: "assets/products/catalog/bounce-curl-brush.png",
+    image: "assets/products/catalog/optimized/bounce-curl-brush-clean.png.webp",
     description: "Escova modeladora para desembaracar, separar mechas e ajudar na definicao de cachos durante a finalizacao.",
     benefits: ["Definicao", "Desembaraco", "Finalizacao", "Cachos"],
     idealFor: "Quem finaliza cabelos ondulados, cacheados ou crespos e quer mais controle na formacao das fitas.",
     usage: "Use no cabelo umido com creme ou gel, trabalhando as mechas para alinhar e definir os fios.",
-    tip: "Eu usaria na finalizacao para ajudar a separar as mechas e incentivar uma definicao mais organizada, sem puxar demais os fios.",
+    tip: "Se você tem cabelos ondulados, cacheados ou crespos — das curvaturas 2A às 4C — essa é uma escova que nunca mais vai querer ficar sem. Ela facilita muito a finalização no dia a dia, ajudando a formar as fitas e a organizar os cachos. Depois de seco, o cabelo fica mais definido e com menos frizz. Para qualquer tipo de curvatura, essa é a minha dica.",
     ingredients: "Acessorio profissional para cuidado e finalizacao capilar. Consulte a embalagem do fabricante para instrucoes e composicao do material.",
     ingredientsNote: "Antes da publicacao definitiva, confirme as especificacoes oficiais do acessorio na embalagem do fabricante.",
     seoDescription: "Escova modeladora para desembaraco e definicao de cachos, com uso pratico na finalizacao."
@@ -329,11 +285,13 @@
     name: "Miracle Luminous Elixir",
     category: "Tratamento",
     price: null,
-    priceLabel: "Consultar valor",
+    priceLabel: "Produto indisponível",
+    unavailable: true,
+    hiddenFromCatalog: true,
     rating: 4.8,
     reviews: 6,
-    image: "assets/products/catalog/miracle-luminous-elixir.png",
-    description: "Tratamento de ação rápida com proposta de transformação em um minuto para brilho e aparência mais alinhada.",
+    image: "assets/products/catalog/optimized/miracle-luminous-elixir-clean.png.webp",
+    description: "Este produto não está mais disponível para venda na Loja Becker.",
     benefits: ["Brilho", "Tratamento rápido", "Maciez", "Finalização"],
     idealFor: "Rotinas que pedem resultado visual rápido e toque mais luminoso nos fios.",
     usage: "Use conforme a orientação da embalagem e ajuste a frequência à necessidade do cabelo.",
@@ -346,18 +304,35 @@
     id: "anazoe-oleo-argan",
     name: "Óleo de Argan Anazoe",
     category: "Óleos Anazoe",
-    price: 79.9,
+    price: 75,
     rating: 4.7,
     reviews: 28,
-    image: "assets/products/catalog/anazoe-oleo-argan.webp",
+    image: "assets/products/catalog/optimized/anazoe-oleo-argan-clean.png.webp",
     description: "Óleo vegetal para brilho, maciez, pontas ressecadas e umectação.",
     benefits: ["Brilho", "Maciez", "Pontas", "Umectação"],
     idealFor: "Pontas opacas e rotinas que pedem nutrição com acabamento leve.",
     usage: "Use em pequena quantidade como finalizador ou em umectação antes da lavagem.",
-    tip: "Gosto dele para pontas opacas e ressecadas. Use em pequena quantidade como finalizador ou em umectação antes da lavagem, sempre evitando excesso na raiz.",
+    tip: "Essa é uma dica de ouro para a vida inteira: use o óleo de argan como pré-shampoo. De cinco a dez minutos antes de lavar, aplique uma pequena quantidade no comprimento e nas pontas. Ele forma uma camada de cuidado que ajuda a proteger os fios do ressecamento provocado pela higienização. Depois, lave normalmente com seu shampoo de costume.",
     ingredients: "Óleo vegetal da linha Anazoe. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Como se trata de item cosmético, a composição anunciada deve reproduzir a rotulagem oficial vigente.",
     seoDescription: "Óleo vegetal profissional para brilho, maciez, pontas ressecadas e umectação."
+  },
+  {
+    id: "anazoe-oleo-girassol",
+    name: "Óleo de Girassol Anazoe",
+    category: "Óleos Anazoe",
+    price: 50,
+    rating: 0,
+    reviews: 0,
+    image: "assets/products/catalog/optimized/anazoe-oleo-girassol-hq.png.webp",
+    description: "Óleo vegetal de girassol para umectação, maciez e brilho de cabelos ressecados.",
+    benefits: ["Maciez", "Brilho", "Umectação", "Pontas"],
+    idealFor: "Fios e pontas ressecados que precisam de nutrição e acabamento mais luminoso.",
+    usage: "Use uma pequena quantidade no comprimento e nas pontas ou faça umectação antes da lavagem, seguindo a orientação da embalagem.",
+    tip: "Eu amo usar o óleo de girassol antes de treinar. Aplique poucas gotas no comprimento e nas pontas: ele cria uma camada que ajuda a proteger o fio do ressecamento causado pelo suor e pelos sais da transpiração. Quando chegar em casa, higienize normalmente. É uma dica prática para quem treina com frequência.",
+    ingredients: "Óleo vegetal da linha Anazoe. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
+    ingredientsNote: "A composição divulgada deve sempre reproduzir a rotulagem oficial vigente do produto.",
+    seoDescription: "Óleo de Girassol Anazoe para umectação, maciez, brilho e cuidado de fios e pontas ressecados."
   },
   {
     id: "anazoe-oleo-ricino",
@@ -366,12 +341,12 @@
     price: 69.9,
     rating: 4.8,
     reviews: 33,
-    image: "assets/products/catalog/anazoe-oleo-ricino.webp",
+    image: "assets/products/catalog/optimized/anazoe-oleo-ricino-clean.png.webp",
     description: "Óleo vegetal de alto poder nutritivo para fios, cílios, sobrancelhas e áreas ressecadas.",
     benefits: ["Nutrição", "Cílios", "Sobrancelhas", "Umectação"],
     idealFor: "Nutrição pontual e rituais de umectação em fios muito ressecados.",
     usage: "Aplique pouca quantidade nas áreas desejadas, evitando excesso na raiz do cabelo.",
-    tip: "Ele é mais denso, então a quantidade precisa ser pequena. Indico para nutrição pontual e rituais de umectação, principalmente quando o fio está muito ressecado.",
+    tip: "Para uma umectação mais intensa, aplique o óleo de rícino no comprimento e nas pontas, deixe agir por cerca de duas horas e depois higienize com seu shampoo de costume. Como ele é mais denso, espalhe bem e ajuste a quantidade ao seu tipo de cabelo. É uma ótima opção quando os fios estão muito ressecados.",
     ingredients: "Óleo vegetal da linha Anazoe. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Valide sempre a composição oficial do lote antes de expor a informação no site.",
     seoDescription: "Óleo vegetal profissional para nutrição de fios, cílios, sobrancelhas e áreas ressecadas."
@@ -383,12 +358,12 @@
     price: 79.9,
     rating: 4.8,
     reviews: 30,
-    image: "assets/products/catalog/anazoe-oleo-abacate.webp",
+    image: "assets/products/catalog/optimized/anazoe-oleo-abacate-clean.png.webp",
     description: "Óleo vegetal para maciez, redução de ressecamento e cuidado de cabelos cacheados, crespos e barbas.",
     benefits: ["Maciez", "Cachos", "Barba", "Ressecamento"],
     idealFor: "Fios secos, cacheados ou crespos que pedem nutrição extra.",
     usage: "Use em umectação ou misture algumas gotas ao tratamento quando o cabelo precisar de mais nutrição.",
-    tip: "Gosto para fios mais secos, cacheados ou crespos. Use em umectação ou misture algumas gotas no tratamento quando o cabelo estiver pedindo mais nutrição.",
+    tip: "O óleo de abacate é um coringa para cabelos secos, cacheados e crespos. Gosto de aplicar no comprimento e nas pontas para fazer uma umectação, deixar o cabelo repousar por cerca de duas horas e depois lavar normalmente. Também pode usar poucas gotas no day after quando o fio estiver pedindo mais maciez e nutrição.",
     ingredients: "Óleo vegetal da linha Anazoe. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "A composição divulgada precisa ser revisada junto ao rótulo original do fabricante.",
     seoDescription: "Óleo vegetal profissional para maciez, nutrição e cuidado de cabelos cacheados, crespos e barbas."
@@ -397,24 +372,173 @@
     id: "anazoe-oleo-rosa-mosqueta",
     name: "Óleo de Rosa Mosqueta Anazoe",
     category: "Óleos Anazoe",
-    price: 89.9,
+    price: 75,
     rating: 4.9,
     reviews: 46,
-    image: "assets/products/catalog/anazoe-oleo-rosa-mosqueta.webp",
+    image: "assets/products/catalog/optimized/anazoe-oleo-rosa-mosqueta-clean.png.webp",
     description: "Óleo vegetal para pele e cabelo, com foco em hidratação, maciez e cuidado antioxidante.",
     benefits: ["Hidratação", "Pele", "Cabelo", "Antioxidante"],
     idealFor: "Quem quer um cuidado multifuncional para pontas e regiões ressecadas da pele.",
     usage: "No cabelo, use pouco nas pontas; na pele, aplique conforme orientação e observe a resposta da sua pele.",
-    tip: "É uma opção delicada para quem quer cuidado multifuncional. No cabelo, use pouco nas pontas; na pele, aplique conforme orientação e sempre observe a resposta da sua pele.",
+    tip: "O óleo de rosa mosqueta é ótimo para aqueles dias em que as pontas acordam ressecadas ou com frizz. Use poucas gotas no comprimento e nas pontas como cuidado no day after. Ele também pode entrar como pré-shampoo: aplique de cinco a dez minutos antes da lavagem para ajudar a preservar a maciez dos fios.",
     ingredients: "Óleo vegetal da linha Anazoe. Consulte a embalagem do fabricante para a lista INCI completa e atualizada do lote.",
     ingredientsNote: "Para adequação à rotulagem cosmética, publique somente a composição confirmada no rótulo do lote.",
     seoDescription: "Óleo vegetal profissional para hidratação, maciez e cuidado antioxidante da pele e do cabelo."
+  },
+  {
+    id: "produto-teste-cartao",
+    name: "Produto teste de cartão",
+    category: "Teste de pagamento",
+    price: 1,
+    rating: 0,
+    reviews: 0,
+    image: "assets/img/brand/favicon-becker-round-512.png",
+    thumbnail: "assets/img/brand/favicon-becker-round-512.png",
+    hiddenFromCatalog: true,
+    description: "Item técnico de R$ 1,00 criado exclusivamente para validar o fluxo de pagamento com cartão.",
+    benefits: ["Teste técnico", "Valor de R$ 1,00", "Retirada no salão", "Acesso direto"],
+    idealFor: "Validação interna do checkout e do processamento de cartão da Loja Becker.",
+    usage: "Adicione uma unidade ao carrinho, escolha retirada no salão e prossiga até o pagamento com cartão.",
+    tip: "Este item é apenas para teste interno do checkout. O ambiente publicado usa credenciais de produção e pode gerar cobrança real.",
+    ingredients: "Não se aplica. Este é um item técnico sem produto físico associado.",
+    ingredientsNote: "Não utilizar para venda comercial ou entrega. Remova o item do carrinho após concluir o teste.",
+    seoDescription: "Item técnico interno para teste do checkout da Loja Becker."
   }
 ];
 
+const researchedCompositionByProduct = {
+  "lanza-trauma-treatment": {
+    ingredients: "Water (Aqua), Cetearyl Alcohol, Glycereth-26, Dimethicone, Trimethylsiloxyamodimethicone, Hydrolyzed Vegetable Protein, Hydrolyzed Pea Protein, Calendula Officinalis Extract, Centaurea Cyanus Flower Extract, Hibiscus Sabdariffa Flower Extract, Orchis Morio Flower Extract, Gardenia Florida Flower Extract, Rosa Centifolia Extract, Echinacea Purpurea Extract, Ceramide NP, Dimethiconol Meadowfoamate, Sodium PCA, Magnesium PCA, Zinc PCA, Manganese PCA, Aleurites Moluccanus Seed Oil, Macadamia Ternifolia Seed Oil, Dimethiconol Cysteine, Ascorbyl Palmitate, Tocopherol, Ethylhexyl Olivate, Squalane, Hydroxyethylcellulose, Cetrimonium Chloride, Quaternium-95, Propanediol, Disodium Phosphate, Sodium Phosphate, Polysorbate 60, Isopropyl Alcohol, Sodium Benzoate, Potassium Sorbate, Ergothioneine, Saccharide Hydrolysate, Magnesium Aspartate, Glycine, Alanine, Creatine, Hydroxyacetophenone, Hydroxypropyl Bis-Hydroxyethyldimonium Chloride, Phenoxyethanol, Ethylhexylglycerin, Caprylyl Glycol, Polyether-1, Cinnamidopropyltrimonium Chloride, C11-15 Alketh-7, C12-16 Alketh-9, Glycerin, Trideceth-12, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Steartrimonium Chloride, Urea, Sodium Benzotriazolyl Butylphenol Sulfonate, Buteth-3, Tributyl Citrate, Disodium EDTA, Sodium Hydroxide, Fragrance (Parfum), Benzyl Alcohol, Citral, Geraniol, Hexyl Cinnamal, Linalool.",
+    ingredientsNote: "Lista INCI publicada pela L’ANZA. A composição pode variar por país ou lote; confira o rótulo da unidade recebida."
+  },
+  "sh-rd-protein-cream": {
+    ingredients: "Aqua, Cetyl Alcohol, Stearyl Alcohol, Dimethicone, Polysorbate 20, Cetrimonium Chloride, Glyceryl Stearate SE, Propylene Glycol, Helianthus Annuus Seed Oil, Silk Amino Acids, Rosmarinus Officinalis (Rosemary) Extract, Panthenol, Mica, Titanium Dioxide, Phenoxyethanol, Methylparaben, Ethylparaben, Propylparaben, Fragrance.",
+    ingredientsNote: "Composição de referência identificada para o SH-RD Protein Cream. Confirme no rótulo das versões de 10 ml e 50 ml, pois a fórmula pode ser atualizada."
+  },
+  "kerastase-nutritive-bain-satin": {
+    ingredients: "Aqua / Water, Sodium Laureth Sulfate, Sodium Lauryl Sulfate, Dimethicone, Cocamidopropyl Betaine, Sodium Chloride, Glycol Distearate, Glycerin, Citric Acid, PPG-5-Ceteth-20, Sodium Benzoate, Sodium Hydroxide, Isostearyl Neopentanoate, Carbomer, Coco-Betaine, Salicylic Acid, Panthenol, Niacinamide, Ascorbyl Glucoside, Butylene Glycol, Guar Hydroxypropyltrimonium Chloride, Linalool, Limonene, Hydrolyzed Wheat Protein, Hydrolyzed Corn Protein, Hydrolyzed Soy Protein, Iris Florentina Root Extract, Fumaric Acid, Phenoxyethanol, Parfum / Fragrance.",
+    ingredientsNote: "Lista INCI publicada pela Kérastase para o Bain Satin. Confira o rótulo do lote comercializado."
+  },
+  "kerastase-chroma-bain-respect": {
+    ingredients: "Aqua / Water / Eau, Sodium C14-16 Olefin Sulfonate, Cocamide MEA, Glycerin, Cocamidopropyl Betaine, Glycol Distearate, Sodium Lauroyl Sarcosinate, Hexylene Glycol, Citric Acid, Sodium Hydroxide, Sodium Chloride, PEG-55 Propylene Glycol Oleate, Propylene Glycol, Coco-Betaine, Sodium Benzoate, Hydroxypropyl Guar Hydroxypropyltrimonium Chloride, Salicylic Acid, Carbomer, Benzoic Acid, Polyquaternium-7, Linalool, Limonene, Sodium Hyaluronate, Arginine, Centella Asiatica Extract, Lactic Acid, CI 17200 / Red 33, CI 19140 / Yellow 5, Parfum / Fragrance.",
+    ingredientsNote: "Lista INCI publicada pela Kérastase para o Bain Chroma Respect. Confira o rótulo do lote comercializado."
+  },
+  "kerastase-chroma-masque": {
+    ingredients: "Aqua / Water / Eau, Cetearyl Alcohol, Amodimethicone, Behentrimonium Chloride, Cetyl Esters, Isopropyl Alcohol, PEG/PPG/Polybutylene Glycol-8/5/3 Glycerin, Trideceth-6, Phenoxyethanol, Arginine, Citric Acid, Cetrimonium Chloride, Chlorhexidine Dihydrochloride, Linalool, Limonene, Sodium Hyaluronate, Centella Asiatica Extract, Lactic Acid, CI 17200 / Red 33, CI 19140 / Yellow 5, Parfum / Fragrance.",
+    ingredientsNote: "Lista INCI publicada pela Kérastase para a Masque Chroma Filler. Confira o rótulo do lote comercializado."
+  },
+  "wella-ultimate-luxe-oil": {
+    ingredients: "Decametilciclopentasiloxano, Dimeticonol, Álcool Desnaturado, Perfume, Acetato de Tocoferila, Amil Cinamal, Hexil Cinamal, Linalol, Óleo da Semente de Argania Spinosa, Geraniol, Ácido Oleico, Óleo da Semente de Simmondsia Chinensis, Óleo da Semente de Camellia Oleifera, Óleo de Amêndoas, Monoleato de Glicerila, Limoneno, Lecitina, Palmitato de Ascorbila, Tocoferol, Citrato de Glicerídeos de Palma Hidrogenados.",
+    ingredientsNote: "Composição divulgada no varejo autorizado para o Óleo Ultimate Luxe Oil. Confira o rótulo da unidade comercializada."
+  },
+  "wella-ultimate-luxe-oil-conditioner": {
+    ingredients: "Água, Álcool Estearílico, Álcool Cetílico, Estearamidopropil Dimetilamina, Fenoxietanol, Pantenol, Perfume, Cloreto de Dicetildimônio, Ácido Glutâmico, Monoleato de Glicerila, Acetato de Tocoferila, Propilenoglicol, Ácido Oleico, Ácido Edético, Quatérnio-80, Cloreto de Sódio, Amil Cinamal, Hexil Cinamal, Linalol, Histidina, Óleo da Semente de Argania Spinosa, Ácido Cítrico, Óleo de Amêndoas, Óleo da Semente de Simmondsia Chinensis, Amarelo de Tartrazina, Lecitina, Vermelho 33, Palmitato de Ascorbila, Tocoferol, Citrato de Glicerídeos de Palma Hidrogenados.",
+    ingredientsNote: "Composição divulgada para o Condicionador Wella Ultimate Luxe Oil. Confira o rótulo do lote comercializado."
+  },
+  "wella-ultimate-luxe-shampoo": {
+    ingredients: "Água, Lauriletersulfato de Sódio, Laurilsulfato de Sódio, Cocoamidopropilbetaína, Pantenol, Monoetanolamina de Cocamida, Benzoato de Sódio, Glicerol, Perfume, Ácido Cítrico, Cloreto de Sódio, Ácido Salicílico, Acetato de Tocoferila, Edetato de Sódio, Dissuccinato de Etilenodiamina Trissódico, Metilparabeno, Hidróxido de Sódio, Amil Cinamal, Hexil Cinamal, Linalol, Histidina, Óleo da Semente de Argania Spinosa, Óleo de Amêndoas, Ácido Oleico, Óleo da Semente de Simmondsia Chinensis, Monoleato de Glicerila, Citrato de Sódio, Xilenossulfonato de Sódio, Lecitina, Palmitato de Ascorbila, Tocoferol, Citrato de Glicerídeos de Palma Hidrogenados.",
+    ingredientsNote: "Composição divulgada para o Shampoo Wella Ultimate Luxe Oil. Confira o rótulo do lote comercializado."
+  },
+  "lanza-detangling-primer": {
+    ingredients: "Water (Aqua), Cetearyl Alcohol, Bis-Cetearyl Amodimethicone, Melia Azadirachta Seed Oil, Dimethiconol Cysteine, Olea Europaea (Olive) Fruit Oil, Hydrolyzed Vegetable Protein, Hydrolyzed Pea Protein, Citrus Nobilis (Mandarin Orange) Fruit Extract, Laminaria Japonica Extract, Lactic Acid, Pyrus Malus (Apple) Fruit Extract, Chlorella Vulgaris Extract, Dimethiconol Meadowfoamate, Sodium PCA, Magnesium PCA, Zinc PCA, Manganese PCA, Cereus Grandiflorus (Cactus) Flower Extract, Panthenol, Glycerin, Behentrimonium Methosulfate, Ceteareth-7, Ceteareth-25, Trimethylsiloxyamodimethicone, C11-15 Alketh-7, C12-16 Alketh-9, Trideceth-12, Citric Acid, Silicone Quaternium-3, Polyquaternium-73, PEG-8 Dimethicone, Quaternium-95, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Potassium Sorbate, Propanediol, Sodium Benzoate, Phenoxyethanol, Ethylhexylglycerin, Caprylyl Glycol, Fragrance (Parfum), Citral, Hydroxycitronellal, Limonene, Linalool.",
+    ingredientsNote: "Lista INCI publicada pela L’ANZA para o Healing Strength Detangling Primer. Confira o rótulo do lote comercializado."
+  },
+  "kerastase-nutritive-lait-vital": {
+    ingredients: "Aqua / Water / Eau, Cetearyl Alcohol, Glycerin, Cetyl Alcohol, Behentrimonium Chloride, Phenoxyethanol, Ceteareth-33, Hydroxypropyl Guar, Octyldodecanol, Cetrimonium Chloride, Isopropyl Alcohol, Amodimethicone, Sodium PCA, Panthenol, Niacinamide, Ascorbyl Glucoside, Butylene Glycol, Linalool, Benzyl Alcohol, Hydroxycitronellal, Hexyl Cinnamal, Citronellol, Trideceth-6, Coumarin, Alpha-Isomethyl Ionone, Geraniol, Hydrolyzed Wheat Protein, Hydrolyzed Corn Protein, Hydrolyzed Soy Protein, Iris Florentina Root Extract, Citric Acid, Parfum / Fragrance.",
+    ingredientsNote: "Lista INCI publicada pela Kérastase para o Lait Vital. Confira o rótulo do lote comercializado."
+  },
+  "paul-mitchell-clarify-shampoo-two": {
+    ingredients: "Water (Aqua, Eau), Sodium Lauryl Sulfate, Cocamidopropyl Betaine, Sodium Chloride, Panthenol, Hydroxypropyl Methylcellulose, Glycerin, Polyquaternium-44, Ethylhexylglycerin, Magnesium Nitrate, Magnesium Chloride, Tetrasodium EDTA, Citric Acid, Phenoxyethanol, Methylchloroisothiazolinone, Methylisothiazolinone, Fragrance (Parfum), Benzyl Benzoate, Citral, Citrus Aurantium Peel Oil, Limonene, Pinene.",
+    ingredientsNote: "Lista publicada pela Paul Mitchell para consumidores dos EUA. Confira o rótulo da versão comercializada no Brasil."
+  },
+  "paul-mitchell-tea-tree-special-shampoo": {
+    ingredients: "Water (Aqua, Eau), Sodium C14-16 Olefin Sulfonate, Cocamidopropyl Betaine, Sodium Lauryl Sulfate, Fragrance (Parfum), Melaleuca Alternifolia (Tea Tree) Leaf Water, Panthenol, Polyquaternium-7, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Glycol Stearate, PEG-150 Distearate, Menthyl Lactate, Citric Acid, Tetrasodium EDTA, Magnesium Nitrate, Magnesium Chloride, Sodium Hydroxide, Sodium Benzoate, Methylchloroisothiazolinone, Methylisothiazolinone, Menthol, Lavandula Oil/Extract, Linalool, Linalyl Acetate, Terpineol, Pinene, Beta-Caryophyllene, Citronellol, Terpinolene, Turpentine, Geraniol, Coumarin, Limonene, Yellow 5 (CI 19140), Blue 1 (CI 42090).",
+    ingredientsNote: "Lista publicada pela Paul Mitchell para consumidores dos EUA. Confira o rótulo da versão comercializada no Brasil."
+  },
+  "paul-mitchell-tea-tree-body-bar": {
+    ingredients: "Sodium Palmate, Sodium Cocoate, Sodium Palm Kernelate, Water (Aqua, Eau), Glycerin, Sodium Gluconate, Melaleuca Alternifolia (Tea Tree) Leaf Water, Simmondsia Chinensis (Jojoba) Seed Oil, Petroselinum Sativum (Parsley) Leaf Powder, Aloe Barbadensis Leaf Powder, Hedychium Coronarium Root Extract, Macrocystis Pyrifera (Kelp) Extract, Rosmarinus Officinalis (Rosemary) Leaf Extract, Palm Acid, Coconut Acid, Palm Kernel Acid, Maltodextrin, Sodium Chloride, Sodium Citrate, Titanium Dioxide (CI 77891), Fragrance (Parfum), Linalool, Menthol, Terpineol, Beta-Caryophyllene, Lavandula Oil/Extract, Pinene, Linalyl Acetate, Terpinolene.",
+    ingredientsNote: "Lista publicada pela Paul Mitchell para o Tea Tree Body Bar. Confira o rótulo do lote comercializado."
+  },
+  "tangle-teezer-detangling-hairbrush": {
+    ingredients: "Não se aplica lista INCI: este produto é um acessório, não um cosmético. Escova de material plástico técnico com dentes flexíveis patenteados em dois níveis; os dentes longos desembaraçam e os curtos ajudam a alisar a cutícula. O fabricante não especifica o polímero da versão convencional na página do produto.",
+    ingredientsNote: "Especificações baseadas na Tangle Teezer Ultimate Detangler. Não usar com fonte direta de calor."
+  },
+  "bounce-curl-brush": {
+    ingredients: "Não se aplica lista INCI: este produto é um acessório, não um cosmético. Cabo e corpo em PLA (ácido polilático) de fonte renovável, cerdas flexíveis de ponta arredondada e cerdas tipo javali veganas.",
+    ingredientsNote: "Materiais publicados pela Bounce Curl para a Define EdgeLift Brush; produto vegano e testado para metais pesados."
+  },
+  "anazoe-oleo-argan": {
+    ingredients: "Argania Spinosa Kernel Oil, Parfum, Butylphenyl Methylpropional, Hexyl Cinnamal.",
+    ingredientsNote: "Composição divulgada para o Óleo de Argan AnaZoe 60 ml. Confira o rótulo do lote, especialmente porque fragrâncias e alergênicos podem ser reformulados."
+  },
+  "anazoe-oleo-girassol": {
+    ingredients: "Helianthus Annuus (Sunflower) Seed Oil, Parfum, Butylphenyl Methylpropional, Hexyl Cinnamal.",
+    ingredientsNote: "Composição divulgada para o Óleo de Girassol AnaZoe 60 ml. Confira o rótulo do lote comercializado."
+  },
+  "anazoe-oleo-ricino": {
+    ingredients: "Ricinus Communis (Castor) Seed Oil, Parfum, Butylphenyl Methylpropional, Hexyl Cinnamal.",
+    ingredientsNote: "Composição divulgada para o Óleo de Rícino AnaZoe 60 ml. Confira o rótulo do lote comercializado."
+  },
+  "anazoe-oleo-abacate": {
+    ingredients: "Persea Gratissima (Avocado) Oil, Parfum, Butylphenyl Methylpropional, Hexyl Cinnamal.",
+    ingredientsNote: "Composição divulgada para o Óleo de Abacate AnaZoe 60 ml. Confira o rótulo do lote comercializado."
+  },
+  "anazoe-oleo-rosa-mosqueta": {
+    ingredients: "Rosa Canina Fruit Oil, Parfum, Butylphenyl Methylpropional, Hexyl Cinnamal.",
+    ingredientsNote: "Composição divulgada para o Óleo de Rosa Mosqueta AnaZoe 60 ml. Confira o rótulo do lote comercializado."
+  }
+};
+
+const compositionHighlightsByProduct = {
+  "cha-allevo-becker": ["Funcho", "Cravo", "Canela", "Carqueja-doce", "Gengibre"],
+  "lanza-trauma-treatment": ["Proteínas vegetais", "Ceramida", "Óleos de kukui e macadâmia", "Vitamina E"],
+  "sh-rd-protein-cream": ["Proteína da seda", "Óleo de girassol", "Alecrim", "Pró-vitamina B5"],
+  "kerastase-nutritive-bain-satin": ["Pró-vitamina B5", "Vitamina B3", "Proteínas vegetais", "Extrato de íris"],
+  "kerastase-chroma-bain-respect": ["Ácido hialurônico", "Arginina", "Centella asiática", "Ácido lático"],
+  "kerastase-chroma-masque": ["Ácido hialurônico", "Arginina", "Centella asiática", "Agentes condicionantes"],
+  "wella-ultimate-luxe-oil": ["Óleo de argan", "Óleo de jojoba", "Óleo de camélia", "Óleo de amêndoas"],
+  "wella-ultimate-luxe-oil-conditioner": ["Óleo de argan", "Óleo de amêndoas", "Óleo de jojoba", "Pró-vitamina B5"],
+  "wella-ultimate-luxe-shampoo": ["Óleo de argan", "Óleo de amêndoas", "Óleo de jojoba", "Pró-vitamina B5"],
+  "lanza-detangling-primer": ["Óleo de neem", "Azeite de oliva", "Proteínas vegetais", "Pró-vitamina B5"],
+  "kerastase-nutritive-lait-vital": ["Pró-vitamina B5", "Vitamina B3", "Proteínas vegetais", "Extrato de íris"],
+  "paul-mitchell-clarify-shampoo-two": ["Pró-vitamina B5", "Glicerina", "Óleo cítrico", "Limpeza profunda"],
+  "paul-mitchell-tea-tree-special-shampoo": ["Tea tree", "Pró-vitamina B5", "Lavanda", "Mentol"],
+  "paul-mitchell-tea-tree-body-bar": ["Tea tree", "Óleo de jojoba", "Aloe vera", "Alecrim"],
+  "tangle-teezer-detangling-hairbrush": ["Acessório sem fórmula cosmética", "Plástico técnico", "Dentes flexíveis em dois níveis"],
+  "bounce-curl-brush": ["Acessório sem fórmula cosmética", "Corpo em PLA renovável", "Cerdas veganas"],
+  "anazoe-oleo-argan": ["Óleo de argan", "Fragrância"],
+  "anazoe-oleo-girassol": ["Óleo de girassol", "Fragrância"],
+  "anazoe-oleo-ricino": ["Óleo de rícino", "Fragrância"],
+  "anazoe-oleo-abacate": ["Óleo de abacate", "Fragrância"],
+  "anazoe-oleo-rosa-mosqueta": ["Óleo de rosa mosqueta", "Fragrância"]
+};
+
+products.forEach((product) => {
+  const researchedComposition = researchedCompositionByProduct[product.id];
+  if (researchedComposition) Object.assign(product, researchedComposition);
+  const compositionHighlights = compositionHighlightsByProduct[product.id];
+  if (compositionHighlights) product.compositionHighlights = compositionHighlights;
+});
+
+const shRdProteinCream = products.find((product) => product.id === "sh-rd-protein-cream");
+if (shRdProteinCream) {
+  products.push({
+    ...shRdProteinCream,
+    id: "sh-rd-protein-cream-50ml",
+    name: "N.p.p.e. Sh-rd Nutra Protein Hair Treatment",
+    checkoutName: "N.p.p.e. Sh-rd Nutra Protein Hair Treatment — 50 ml",
+    price: 280,
+    variants: [],
+    thumbnail: "assets/products/thumbs/sh-rd-protein-cream.webp",
+    hiddenFromCatalog: true
+  });
+}
+
+const catalogProducts = products.filter((product) => !product.hiddenFromCatalog);
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const SHOP_PHONE = "5517997711729";
 const STORE_NAME = "Becker";
+const SITE_ORIGIN = "https://salaobecker.com.br";
 const state = {
   cart: JSON.parse(localStorage.getItem("becker:cart") || "[]"),
   wishlist: JSON.parse(localStorage.getItem("becker:wishlist") || "[]"),
@@ -439,16 +563,36 @@ const save = () => {
   localStorage.setItem("becker:wishlist", JSON.stringify(state.wishlist));
 };
 
+const removeUnavailableSavedProducts = () => {
+  const cart = state.cart.filter((entry) => {
+    const product = byId(entry.id);
+    return product && !product.unavailable;
+  });
+  const wishlist = state.wishlist.filter((id) => {
+    const product = byId(id);
+    return product && !product.unavailable;
+  });
+
+  if (cart.length === state.cart.length && wishlist.length === state.wishlist.length) return;
+  state.cart = cart;
+  state.wishlist = wishlist;
+  save();
+};
+
+removeUnavailableSavedProducts();
+
 const hasPrice = (product) => Number(product.price || 0) > 0;
-const productPrice = (product) => product.priceLabel || (hasPrice(product) ? money.format(product.price) : "Consultar valor");
+const productPrice = (product) =>
+  product.unavailable ? "Produto indisponível" : product.priceLabel || (hasPrice(product) ? money.format(product.price) : "Consultar valor");
 const productCashPrice = (product) =>
   hasPrice(product) ? `${money.format(product.price)} à vista` : productPrice(product);
-const formatRating = (value) => Number(value || 0).toFixed(1).replace(".", ",");
-const productInstallments = (product) =>
-  hasPrice(product) ? `3x de ${money.format(Number(product.price || 0) / 3)} sem juros` : "Consulte as condições com a equipe";
+const productDisplayName = (product) => product.checkoutName || product.name;
+const productRatingMarkup = () => "";
 const productWhatsapp = (product, prompt) =>
   `https://wa.me/${SHOP_PHONE}?text=${encodeURIComponent(`Olá! ${prompt}: ${product.name}. Pode me orientar?`)}`;
 const productHref = (product) => `${rootPrefix}produto/${product.id}/index.html`;
+const productCardImage = (product) =>
+  product.thumbnail ? assetUrl(product.thumbnail) : `${rootPrefix}assets/products/thumbs/${product.id}.webp`;
 const absoluteUrl = (value) => {
   try {
     return new URL(value, location.href).toString();
@@ -456,9 +600,10 @@ const absoluteUrl = (value) => {
     return value;
   }
 };
-const productAbsoluteUrl = (product) => absoluteUrl(productHref(product));
+const productAbsoluteUrl = (product) => `${SITE_ORIGIN}/produto/${product.id}/`;
 const productBrandName = (product) => {
   const name = normalizeText(product.name);
+  if (name.includes("becker")) return "Becker";
   if (name.includes("l'anza") || name.includes("lanza")) return "L'Anza";
   if (name.includes("kerastase")) return "Kérastase";
   if (name.includes("wella")) return "Wella Professionals";
@@ -473,6 +618,7 @@ const productBrandName = (product) => {
 };
 const productImageAlt = (product) => {
   const category = product.category.toLowerCase();
+  if (category.includes("chá")) return `Embalagem do ${product.name}, blend em sachês sem cafeína e sem glúten.`;
   if (category.includes("shampoo")) return `Shampoo profissional ${product.name} disponível na Loja Becker.`;
   if (category.includes("condicionador")) return `Condicionador profissional ${product.name} disponível na Loja Becker.`;
   if (category.includes("óleo")) return `Frasco do ${product.name} para cuidado de cabelo, pele ou finalização.`;
@@ -482,7 +628,7 @@ const productImageAlt = (product) => {
   return `Produto profissional ${product.name} da categoria ${product.category} na Loja Becker.`;
 };
 const productKeywords = (product) =>
-  [product.name, productBrandName(product), product.category, ...(product.benefits || []), "Loja Becker", "produto capilar profissional"]
+  [product.name, productBrandName(product), product.category, ...(product.benefits || []), "Loja Becker", product.category === "Chás" ? "chá e bem-estar" : "produto capilar profissional"]
     .filter(Boolean)
     .join(", ");
 const getProductIdFromUrl = () => {
@@ -598,8 +744,8 @@ function setSchema(data) {
 }
 
 function updateShopSeo() {
-  const url = absoluteUrl(location.href);
-  const image = absoluteUrl(assetUrl(products[0].image));
+  const url = `${SITE_ORIGIN}/pages/loja.html`;
+  const image = absoluteUrl(assetUrl(catalogProducts[0].image));
   document.title = "Loja Becker | Produtos profissionais para cuidado capilar";
   setMeta('meta[name="description"]', "Compre produtos profissionais com curadoria Becker e orientação especializada para manter o resultado do salão em casa.");
   setMeta('meta[name="keywords"]', "produtos profissionais para cabelo, loja Becker, tratamento capilar, shampoo profissional, mascara capilar, leave-in");
@@ -620,8 +766,8 @@ function updateShopSeo() {
     about: "Produtos profissionais para manutenção do resultado de salão em casa.",
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: products.length,
-      itemListElement: products.map((product, index) => ({
+      numberOfItems: catalogProducts.length,
+      itemListElement: catalogProducts.map((product, index) => ({
         "@type": "ListItem",
         position: index + 1,
         url: productAbsoluteUrl(product),
@@ -646,6 +792,7 @@ function updateProductSeo(product) {
   setMeta('meta[name="twitter:title"]', `${product.name} | Loja Becker`);
   setMeta('meta[name="twitter:description"]', description);
   setMeta('meta[name="twitter:image"]', image);
+  setMeta('meta[name="robots"]', product.unavailable ? "noindex,follow" : "index,follow,max-image-preview:large");
   setCanonical(url);
 
   const schema = {
@@ -660,14 +807,27 @@ function updateProductSeo(product) {
       "@type": "Brand",
       name: productBrandName(product)
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: String(product.rating),
-      reviewCount: String(product.reviews)
-    }
   };
 
-  if (hasPrice(product)) {
+  if (Array.isArray(product.variants) && product.variants.length > 1) {
+    schema.offers = {
+      "@type": "AggregateOffer",
+      priceCurrency: "BRL",
+      lowPrice: Math.min(...product.variants.map((variant) => Number(variant.price))).toFixed(2),
+      highPrice: Math.max(...product.variants.map((variant) => Number(variant.price))).toFixed(2),
+      offerCount: product.variants.length,
+      availability: "https://schema.org/InStock",
+      url
+    };
+  } else if (product.unavailable) {
+    schema.offers = {
+      "@type": "Offer",
+      priceCurrency: "BRL",
+      availability: "https://schema.org/OutOfStock",
+      url,
+      description: "Produto fora de linha e indisponível para venda."
+    };
+  } else if (hasPrice(product)) {
     schema.offers = {
       "@type": "Offer",
       priceCurrency: "BRL",
@@ -703,6 +863,9 @@ function wishlistInlineButton(product) {
 }
 
 function productAction(product, size = "small") {
+  if (product.unavailable) {
+    return `<span class="btn ${size} ghost dark" aria-disabled="true">Indisponível</span>`;
+  }
   return hasPrice(product)
     ? `<button class="btn ${size}" type="button" data-add-cart="${product.id}">Comprar</button>`
     : `<a class="btn ${size} ghost dark" href="${productWhatsapp(product, "Gostaria de consultar o valor do produto")}" target="_blank" rel="noopener">Consultar preço</a>`;
@@ -729,16 +892,15 @@ function productCardMarkup(product, variant = "shop") {
     <article class="product-card ${variant === "shop" ? "shop-product-card" : ""} reveal visible" data-product-card data-card-link="${productHref(product)}" data-id="${product.id}" data-category="${normalizeText(product.category)}" data-name="${normalizeText(product.name)}">
       ${wishlistCardButton(product)}
       <a class="product-media" href="${productHref(product)}" aria-label="Ver ${product.name}">
-        <img src="${assetUrl(product.image)}" alt="${productImageAlt(product)}">
+        <img src="${productCardImage(product)}" alt="${productImageAlt(product)}" loading="lazy" decoding="async" width="720" height="720">
       </a>
       <div class="product-info">
         <span class="product-category">${product.category}</span>
         <h3><a href="${productHref(product)}">${product.name}</a></h3>
         <div class="benefit-list">${compactBenefits.map((benefit) => `<span>${benefit}</span>`).join("")}</div>
-        <div class="rating product-rating"><strong>&#9733; ${formatRating(product.rating)}</strong><small>${product.reviews} avaliações</small></div>
+        ${productRatingMarkup(product)}
         <div class="product-purchase">
           <div class="price"><strong>${productCashPrice(product)}</strong></div>
-          <p class="product-installment">${productInstallments(product)}</p>
         </div>
         <div class="product-card-actions">
           ${productAction(product)}
@@ -806,7 +968,7 @@ function renderCart() {
     .map((entry) => {
       const product = byId(entry.id);
       if (!product) return "";
-      return `<article class="cart-item"><img src="${assetUrl(product.image)}" alt="${product.name}"><div><h4>${product.name}</h4><span>${productPrice(product)}</span><div class="cart-item-controls"><button type="button" data-cart-minus="${product.id}">-</button><b>${entry.qty}</b><button type="button" data-cart-plus="${product.id}">+</button><button type="button" data-cart-remove="${product.id}">Remover</button></div></div><strong>${money.format(Number(product.price || 0) * entry.qty)}</strong></article>`;
+      return `<article class="cart-item"><img src="${productCardImage(product)}" alt="${productDisplayName(product)}" loading="lazy" decoding="async"><div><h4>${productDisplayName(product)}</h4><span>${productPrice(product)}</span><div class="cart-item-controls"><button type="button" data-cart-minus="${product.id}">-</button><b>${entry.qty}</b><button type="button" data-cart-plus="${product.id}">+</button><button type="button" data-cart-remove="${product.id}">Remover</button></div></div><strong>${money.format(Number(product.price || 0) * entry.qty)}</strong></article>`;
     })
     .join("");
 }
@@ -903,7 +1065,7 @@ function filteredProducts(searchValue, sortValue) {
     return score + Number(product.rating || 0);
   };
 
-  let list = products
+  let list = catalogProducts
     .filter((product) => state.filter === "Todos" || product.category === state.filter)
     .filter((product) => state.view !== "favorites" || state.wishlist.includes(product.id))
     .map((product) => ({ product, searchScore: scoreProductSearch(product) }))
@@ -932,10 +1094,10 @@ function renderShop() {
 
   const categories = document.querySelector("[data-shop-categories]");
   if (categories) {
-    const categoryList = ["Todos", ...new Set(products.map((product) => product.category))];
+    const categoryList = ["Todos", ...new Set(catalogProducts.map((product) => product.category))];
     categories.innerHTML = categoryList
       .map((category) => {
-        const count = category === "Todos" ? products.length : products.filter((product) => product.category === category).length;
+        const count = category === "Todos" ? catalogProducts.length : catalogProducts.filter((product) => product.category === category).length;
         return `<button type="button" class="shop-filter-option ${state.filter === category ? "active" : ""}" data-shop-filter="${category}"><span>${category}</span><small>${count}</small></button>`;
       })
       .join("");
@@ -985,6 +1147,9 @@ function renderProductPage() {
   if (!detail) return;
 
   const product = byId(getProductIdFromUrl()) || products[0];
+  const variantMarkup = Array.isArray(product.variants) && product.variants.length > 1
+    ? `<div class="product-variants" aria-label="Escolha o tamanho"><span>Tamanho</span><div>${product.variants.map((variant, index) => `<button type="button" class="product-variant ${index === 0 ? "active" : ""}" data-product-variant="${variant.id}" aria-pressed="${index === 0 ? "true" : "false"}"><strong>${variant.label}</strong><small>${money.format(variant.price)}</small></button>`).join("")}</div></div>`
+    : "";
 
   detail.innerHTML = `
     <div class="product-media-stack reveal visible">
@@ -995,33 +1160,35 @@ function renderProductPage() {
         </div>
       </div>
       <button class="product-gallery" type="button" data-product-lightbox="${assetUrl(product.image)}" aria-label="Ampliar imagem de ${product.name}">
-        <img src="${assetUrl(product.image)}" alt="${productImageAlt(product)}">
+        <img src="${assetUrl(product.image)}" alt="${productImageAlt(product)}" decoding="async">
       </button>
     </div>
     <div class="product-copy reveal visible">
       <span class="eyebrow">${product.category}</span>
       <h1>${product.name}</h1>
-      <div class="rating product-rating"><strong>&#9733; ${formatRating(product.rating)}</strong><small>${product.reviews} avaliações</small></div>
+      ${productRatingMarkup(product)}
       <div class="price"><strong>${productPrice(product)}</strong></div>
       <p class="lead">${product.description} <a class="product-more-link" href="#descricao-produto">Saiba mais</a></p>
       <div class="benefit-list">${product.benefits.map((benefit) => `<span>${benefit}</span>`).join("")}</div>
+      ${variantMarkup}
 
       <div class="product-actions">
-        ${hasPrice(product) ? `<div class="qty-control"><button type="button" data-detail-minus>-</button><span data-detail-qty>1</span><button type="button" data-detail-plus>+</button></div><button class="btn" type="button" data-add-cart="${product.id}" data-qty="1">Comprar</button>` : `<a class="btn ghost dark" href="${productWhatsapp(product, "Gostaria de consultar o valor do produto")}" target="_blank" rel="noopener">Consultar preço</a>`}
+        ${product.unavailable ? '<span class="btn ghost dark" aria-disabled="true">Indisponível</span>' : hasPrice(product) ? `<div class="qty-control"><button type="button" data-detail-minus>-</button><span data-detail-qty>1</span><button type="button" data-detail-plus>+</button></div><button class="btn" type="button" data-add-cart="${product.id}" data-qty="1">Comprar</button>` : `<a class="btn ghost dark" href="${productWhatsapp(product, "Gostaria de consultar o valor do produto")}" target="_blank" rel="noopener">Consultar preço</a>`}
       </div>
       ${anaileTip(product)}
     </div>
   `;
 
-  const related = products
+  const related = catalogProducts
     .filter((item) => item.category === product.category && item.id !== product.id)
-    .concat(products.filter((item) => item.category !== product.category))
+    .concat(catalogProducts.filter((item) => item.category !== product.category))
     .slice(0, 4);
   const relatedEl = document.querySelector("[data-related-products]");
   if (relatedEl) relatedEl.innerHTML = related.map((item) => productCardMarkup(item, "related")).join("");
 
   const relatedCopyEl = document.querySelector("[data-related-copy]");
   if (relatedCopyEl) {
+    const compositionHighlights = product.compositionHighlights || [];
     relatedCopyEl.innerHTML = `
       <span class="eyebrow">Descrição</span>
       <h2>${product.name}</h2>
@@ -1036,10 +1203,19 @@ function renderProductPage() {
           <p>${product.usage}</p>
         </article>
         <article class="product-related-info-item product-related-info-item-ingredients">
-          <span class="eyebrow">ANVISA</span>
-          <h3>Ingredientes e composição</h3>
-          <p>${product.ingredients}</p>
-          <p class="product-related-info-note">${product.ingredientsNote}</p>
+          <span class="eyebrow">COMPOSIÇÃO</span>
+          <h3>Principais ingredientes</h3>
+          <p class="product-composition-intro">Uma leitura simples dos componentes que mais se destacam:</p>
+          <div class="product-composition-highlights">
+            ${compositionHighlights.map((ingredient) => `<span>${ingredient}</span>`).join("")}
+          </div>
+          <details class="product-composition-details">
+            <summary>Ver composição completa</summary>
+            <div class="product-composition-details-body">
+              <p>${product.ingredients}</p>
+              <p class="product-related-info-note">${product.ingredientsNote}</p>
+            </div>
+          </details>
         </article>
       </div>
     `;
@@ -1047,6 +1223,20 @@ function renderProductPage() {
 
   let qty = 1;
   const detailAddButton = detail.querySelector("[data-add-cart]");
+  const detailPrice = detail.querySelector(".price strong");
+  detail.querySelectorAll("[data-product-variant]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const selectedProduct = byId(button.dataset.productVariant);
+      if (!selectedProduct || !detailAddButton || !detailPrice) return;
+      detail.querySelectorAll("[data-product-variant]").forEach((option) => {
+        const active = option === button;
+        option.classList.toggle("active", active);
+        option.setAttribute("aria-pressed", String(active));
+      });
+      detailAddButton.dataset.addCart = selectedProduct.id;
+      detailPrice.textContent = money.format(selectedProduct.price);
+    });
+  });
   detail.querySelector("[data-detail-plus]")?.addEventListener("click", () => {
     qty += 1;
     detail.querySelector("[data-detail-qty]").textContent = String(qty);
@@ -1063,6 +1253,9 @@ function renderProductPage() {
 }
 
 function renderCheckout() {
+  if (document.body.dataset.page === "checkout") {
+    document.dispatchEvent(new Event("becker:cart-change"));
+  }
   const items = document.querySelector("[data-checkout-items]");
   const total = document.querySelector("[data-checkout-total]");
   if (!items || !total) return;
@@ -1072,7 +1265,7 @@ function renderCheckout() {
         .map((entry) => {
           const product = byId(entry.id);
           if (!product) return "";
-          return `<article class="summary-item"><img src="${assetUrl(product.image)}" alt="${product.name}"><div><h4>${product.name}</h4><span>${entry.qty} item(ns)</span></div><strong>${hasPrice(product) ? money.format(Number(product.price || 0) * entry.qty) : "Consultar valor"}</strong></article>`;
+          return `<article class="summary-item"><img src="${productCardImage(product)}" alt="${productDisplayName(product)}" loading="lazy" decoding="async"><div><h4>${productDisplayName(product)}</h4><span>${entry.qty} item(ns)</span></div><strong>${hasPrice(product) ? money.format(Number(product.price || 0) * entry.qty) : "Consultar valor"}</strong></article>`;
         })
         .join("")
     : '<p class="lead">Seu carrinho está vazio. Adicione produtos para visualizar o resumo.</p>';
