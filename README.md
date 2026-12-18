@@ -1,21 +1,45 @@
 # Salão Becker
 
-[Site oficial](https://salaobecker.com.br/) · [Loja](https://salaobecker.com.br/pages/loja.html) · [Guia do backend](backend/cloudflare/README.md)
+[Site oficial](https://salaobecker.com.br/) · [Loja](https://salaobecker.com.br/pages/loja.html) · [Guia da API](backend/cloudflare/README.md) · [Testes](backend/cloudflare/test/)
 
-O Salão Becker reúne agendamento, catálogo de serviços e loja de produtos em um site responsivo. O visitante pode montar o carrinho, escolher retirada ou entrega e pagar por Pix ou cartão.
+O site reúne serviços do salão, agendamento e loja de produtos. Na loja, o cliente monta o carrinho, escolhe retirada ou entrega e pode pagar por Pix ou cartão.
 
-Esta versão pública permite estudar o checkout e reproduzir um pedido Pix com dados fictícios. O navegador aponta para um Worker local, o banco D1 começa vazio e um simulador responde às chamadas de pagamento. As configurações da loja em produção ficam separadas.
+**A cópia pública permite simular um Pix localmente.** O navegador aponta para um Cloudflare Worker local, o banco D1 começa vazio e um simulador responde às solicitações de pagamento. A configuração de demonstração mantém o envio de e-mails desativado.
 
-## Como um pedido percorre o sistema
+## O que acontece se o cliente repetir o pagamento?
 
-1. O [checkout em JavaScript](scripts/mercadopago-checkout.js) reúne os itens, a forma de entrega e os dados do comprador.
-2. O [módulo de domínio](backend/cloudflare/src/domain.ts) recalcula preços e frete a partir do catálogo do servidor e valida os dados do pedido.
-3. O [Worker em TypeScript](backend/cloudflare/src/index.ts) registra o pedido pendente no [D1](backend/cloudflare/src/persistence.ts) antes de solicitar o pagamento. Uma chave de idempotência permite reconhecer a repetição de uma tentativa.
-4. O Worker [verifica a assinatura e a data do webhook](backend/cloudflare/src/webhook-signature.ts), consulta o pagamento e atualiza o pedido. Quando há aprovação, o [módulo de notificações](backend/cloudflare/src/order-notification.ts) prepara mensagens separadas para o cliente e para o financeiro.
+Uma conexão pode cair depois que o cliente confirma o pedido, antes de o navegador receber a resposta. Para reconhecer uma nova tentativa do mesmo envio, o checkout usa uma **chave de idempotência**. O Worker registra o pedido pendente antes de solicitar o pagamento e consulta o registro existente quando recebe a mesma chave.
 
-## Executar os testes
+O [exemplo executável](backend/cloudflare/test/demo-pix.mjs) envia duas vezes a mesma solicitação com o cabeçalho `X-Idempotency-Key`. O teste compara três valores nas respostas.
 
-Com Node.js e npm instalados, execute na raiz do repositório. A verificação foi feita com Node.js 24.
+| Campo | Resultado esperado |
+| --- | --- |
+| `externalReference` | As duas respostas identificam o mesmo pedido. |
+| `paymentId` | A segunda tentativa recupera o identificador do primeiro pagamento. |
+| `amount` | O valor permanece igual nas duas respostas. |
+
+## Reproduzir a simulação
+
+Siga o [guia de configuração local](backend/cloudflare/README.md) para instalar as dependências, preparar o arquivo de teste e aplicar as migrações do D1. Use apenas dados fictícios. Em `backend/cloudflare`, execute cada comando em um terminal separado, na ordem abaixo.
+
+| Terminal | Comando | Função |
+| --- | --- | --- |
+| 1 | `npm run mock` | Inicia o simulador de pagamentos na porta 8788. |
+| 2 | `npm run dev` | Inicia o Worker local. Confira a [conexão com o banco](http://127.0.0.1:8787/health). |
+| 3 | `npm run demo:pix` | Consulta o frete, cria um Pix de teste para retirada e repete a tentativa. |
+
+O simulador devolve o estado `pending` e um código fictício. Essa etapa não realiza cobranças, não aprova o Pix e não exercita a integração de cartão.
+
+## Como o pedido percorre o sistema
+
+1. **Carrinho** — o [checkout em JavaScript](scripts/mercadopago-checkout.js) reúne itens, entrega e dados do comprador.
+2. **Validação** — o [módulo de domínio](backend/cloudflare/src/domain.ts) valida os dados e recalcula os preços e o frete com os valores do servidor.
+3. **Pagamento** — o [Worker em TypeScript](backend/cloudflare/src/index.ts) registra o pedido no [D1](backend/cloudflare/src/persistence.ts) e solicita o pagamento.
+4. **Confirmação** — o Worker [verifica a assinatura e a data da notificação](backend/cloudflare/src/webhook-signature.ts), consulta o pagamento e atualiza o pedido. Após a aprovação, o [módulo de notificações](backend/cloudflare/src/order-notification.ts) prepara mensagens separadas para o cliente e o financeiro.
+
+## Verificar o código
+
+Com Node.js 24 e npm instalados, execute na raiz do repositório os comandos abaixo. Os testes usam dados fictícios e dispensam contas nos provedores.
 
 ```sh
 cd backend/cloudflare
@@ -24,16 +48,17 @@ npm run typecheck
 npm test
 ```
 
-A [suíte de testes](backend/cloudflare/test/) cobre o cálculo de frete, a validação de dados, a repetição de pedidos, os limites de requisições, a assinatura de notificações e o envio de e-mails. Os testes usam dados fictícios e dispensam contas nos provedores.
+| Suíte | Cobertura |
+| --- | --- |
+| [Domínio](backend/cloudflare/test/domain.test.ts) | Dados do comprador, itens e cálculo de frete. |
+| [Rotas de checkout](backend/cloudflare/test/checkout-routes.test.ts) | Limites de requisições, pedidos repetidos e retomada de pagamentos. |
+| [Notificações de pagamento](backend/cloudflare/test/webhook-signature.test.ts) | Assinatura e validade das notificações recebidas. |
+| [E-mails](backend/cloudflare/test/order-notification.test.ts) | Preparação e envio das notificações de pedido em ambiente de teste. |
 
-Para testar a API com o banco local, siga o [passo a passo da simulação Pix](backend/cloudflare/README.md). O exemplo envia a mesma tentativa duas vezes e verifica se as respostas identificam o mesmo pedido.
+## Interface e publicação
 
-## Explorar o site
+Abra `index.html` para explorar a interface. As [páginas da loja e de serviços](pages/), os [produtos](produto/) e os [estilos](styles/style.css) dispensam compilação. Fontes e SDK de cartão usam recursos externos. **Agendamento e WhatsApp apontam para canais reais do salão.**
 
-Abra [index.html](index.html) no navegador para conhecer a página inicial. As [páginas de serviços e da loja](pages/), as [páginas de produtos](produto/) e os [estilos](styles/style.css) usam HTML, CSS e JavaScript sem compilação. Alguns recursos, como fontes e o SDK de cartão, são externos. Os links de agendamento e WhatsApp levam aos canais reais do salão.
+A Vercel hospeda o site e a Cloudflare executa a API. O [vercel.json](vercel.json) desativa o deploy automático da `main`. O [arquivo do Worker](backend/cloudflare/wrangler.toml) define a configuração local.
 
-## Publicação
-
-A Vercel hospeda o site e a Cloudflare executa a API. A regra em [vercel.json](vercel.json) desativa o deploy automático da `main` pela integração com a Vercel. O [arquivo de configuração do Worker](backend/cloudflare/wrangler.toml) usa um banco local e endereços de teste.
-
-[Licença do repositório](LICENSE)
+Desenvolvimento por [KD Solutions](https://kdsolutionsweb.com.br/) · [Licença MIT](LICENSE)
