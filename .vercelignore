@@ -15,3 +15,16 @@ PACOTE-GITHUB-CLOUDFLARE
 tmp
 output
 .pnpm-store
+
+.wrangler
+**/.wrangler
+**/.dev.vars*
+**/.env*
+**/*.sqlite*
+**/*.db
+**/*.pem
+**/*.key
+**/*.sql
+**/*.zip
+**/*.csv
+**/*.xlsx

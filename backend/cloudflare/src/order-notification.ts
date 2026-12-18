@@ -14,7 +14,6 @@ type OrderItem = {
   total?: number;
 };
 
-const DEFAULT_RECIPIENT = "financeirosalaobecker@gmail.com";
 const FINANCE_CHANNEL = "email_finance";
 const CUSTOMER_CHANNEL = "email_customer";
 
@@ -185,7 +184,7 @@ async function sendOrderEmail(
   const from = env.ORDER_NOTIFICATION_FROM?.trim();
   const to = audience === "customer"
     ? String(order.buyer_email || "").trim()
-    : env.ORDER_NOTIFICATION_TO?.trim() || DEFAULT_RECIPIENT;
+    : env.ORDER_NOTIFICATION_TO?.trim() || "";
   if (!apiKey || !from) {
     throw new Error("Configure RESEND_API_KEY e ORDER_NOTIFICATION_FROM no Worker.");
   }

@@ -1,60 +1,41 @@
-# Backend Cloudflare - Salao Becker
+# Checkout do Salão Becker
 
-Este e o backend que substitui o Supabase no checkout.
+O Worker usa TypeScript e Cloudflare D1. Em produção, o Mercado Pago processa pagamentos e o Resend envia notificações. A configuração deste repositório encaminha as chamadas de pagamento para o [simulador local](test/mock-mercadopago.mjs) e deixa o envio de e-mails desativado.
 
-## O que ele oferece
+## Simulação Pix
 
-- Worker HTTP com as rotas `config`, `shipping-quote`, `process-payment`,
-  `webhook-mercadopago` e `health`.
-- Banco D1 para pedidos e notificacoes do Mercado Pago.
-- pedido pendente gravado antes de chamar o Mercado Pago;
-- idempotencia para evitar pagamentos duplicados em repeticoes da mesma tentativa;
-- validacao HMAC da assinatura do webhook;
-- precos e frete recalculados no servidor;
-- CORS limitado as origens configuradas.
+Execute os comandos abaixo em `backend/cloudflare`. Use apenas dados fictícios.
 
-O frontend continua no Vercel ou GitHub Pages. O Supabase deve permanecer
-configurado em `scripts/runtime-config.js` ate o Worker publicado passar pelos
-testes finais.
+### 1. Preparar o banco local
 
-## Preparacao local
-
-1. Instale as dependencias com `npm install` nesta pasta.
-2. Copie `.dev.vars.example` para `.dev.vars` e use credenciais TEST do Mercado Pago.
-3. Rode `npm run db:migrate:local`.
-4. Rode `npm run dev`.
-5. Teste `http://localhost:8787/health`.
-
-## Publicacao
-
-1. Entre na Cloudflare com `npx wrangler login`.
-2. Crie o banco com `npx wrangler d1 create salao-becker`.
-3. Troque o `database_id` de exemplo em `wrangler.toml` pelo ID retornado.
-4. Cadastre as secrets:
-
-   - `npx wrangler secret put MERCADO_PAGO_PUBLIC_KEY`
-   - `npx wrangler secret put MERCADO_PAGO_ACCESS_TOKEN`
-   - `npx wrangler secret put MERCADO_PAGO_WEBHOOK_SECRET`
-
-5. Rode `npm run db:migrate:remote`.
-6. Rode `npm run deploy`.
-7. Configure no Mercado Pago o webhook publicado:
-   `https://SEU_WORKER.workers.dev/webhook-mercadopago`.
-8. Atualize `scripts/runtime-config.js` para:
-
-```js
-window.BECKER_RUNTIME = window.BECKER_RUNTIME || {
-  apiProvider: "cloudflare",
-  apiBaseUrl: "https://SEU_WORKER.workers.dev",
-  apiKey: "",
-};
+```sh
+npm ci
+node -e "const fs = require('node:fs'); fs.copyFileSync('.dev.vars.example', '.dev.vars', fs.constants.COPYFILE_EXCL)"
+npm run db:migrate:local
 ```
 
-## Observacoes de seguranca
+A cópia preserva um eventual arquivo `.dev.vars` existente. Se ele já existir, confira se contém apenas valores de teste e se o endereço do simulador continua local antes de prosseguir. O Wrangler aplica as [migrações SQL](migrations/) no diretório `.wrangler/`.
 
-- `.dev.vars` nunca deve ser publicado.
-- O Access Token do Mercado Pago existe somente como secret do Worker.
-- A Public Key pode ser entregue ao navegador pela rota `config`.
-- O banco nao possui rota publica para listar pedidos.
-- No plano gratuito, o Time Travel do D1 permite restaurar os ultimos 7 dias.
-  Para retencao maior, exporte o banco periodicamente.
+### 2. Iniciar os dois serviços
+
+No primeiro terminal, execute `npm run mock`. Deixe o simulador em execução na porta 8788.
+
+No segundo terminal, execute `npm run dev`. Acesse [a verificação de saúde](http://127.0.0.1:8787/health) para conferir a conexão do Worker com o D1.
+
+### 3. Repetir a mesma tentativa de pagamento
+
+Em um terceiro terminal, execute `npm run demo:pix`. O [exemplo](test/demo-pix.mjs) verifica a configuração de teste, consulta o frete e cria um Pix de retirada com uma chave aleatória. Depois, repete a solicitação com a mesma chave e compara a referência do pedido e o identificador do pagamento.
+
+O simulador retorna o estado `pending` e um código Pix fictício. Ele guarda apenas o último pagamento em memória. Esta demonstração não testa o SDK de cartão, a aprovação pelo banco ou o envio real de notificações. Encerre os serviços com Ctrl+C.
+
+## Configuração
+
+| Arquivo | Função |
+| --- | --- |
+| [wrangler.toml](wrangler.toml) | Define os endereços locais, o vínculo com D1, os limites de requisições e a tarefa agendada. |
+| [.dev.vars.example](.dev.vars.example) | Fornece valores fictícios para o simulador. As variáveis de e-mail ficam vazias. |
+| [runtime-config.js](../../scripts/runtime-config.js) | Aponta o navegador para o Worker na porta 8787. |
+
+Os tokens privados do Mercado Pago, o segredo do webhook e a chave do Resend pertencem ao ambiente do Worker. O navegador recebe a chave pública pela rota `GET /config`. O envio ao financeiro exige `ORDER_NOTIFICATION_TO` definido no ambiente.
+
+Mantenha arquivos de ambiente, registros de autenticação, pedidos e cópias do banco fora do Git. A [lista de verificação](DEPLOY-CHECKLIST.md) resume a revisão da cópia pública.

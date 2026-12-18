@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import http from "node:http";
 
 let lastPayment = null;
@@ -25,7 +26,7 @@ const server = http.createServer(async (request, response) => {
   if (request.method === "POST" && request.url === "/v1/payments") {
     const payload = await readBody(request);
     lastPayment = {
-      id: "987654321",
+      id: String(randomInt(100000000000, 1000000000000)),
       status: "pending",
       status_detail: "pending_waiting_payment",
       payment_method_id: payload.payment_method_id,
@@ -44,7 +45,7 @@ const server = http.createServer(async (request, response) => {
   }
 
   if (request.method === "GET" && request.url?.startsWith("/v1/payments/")) {
-    if (!lastPayment) {
+    if (!lastPayment || request.url !== `/v1/payments/${lastPayment.id}`) {
       response.statusCode = 404;
       response.end(JSON.stringify({ message: "payment not found" }));
       return;

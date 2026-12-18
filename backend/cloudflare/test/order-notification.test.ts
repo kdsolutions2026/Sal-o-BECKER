@@ -64,8 +64,8 @@ describe("notificacao de pedido aprovado", () => {
     });
     const env = {
       RESEND_API_KEY: "re_test",
-      ORDER_NOTIFICATION_FROM: "Salao Becker <pedidos@salaobecker.com.br>",
-      ORDER_NOTIFICATION_TO: "financeirosalaobecker@gmail.com",
+      ORDER_NOTIFICATION_FROM: "Salao Becker <pedidos@example.com>",
+      ORDER_NOTIFICATION_TO: "financeiro@example.com",
     } as Env;
 
     await expect(sendApprovedOrderEmail(order, env, request)).resolves.toBe("email_123");
@@ -74,8 +74,19 @@ describe("notificacao de pedido aprovado", () => {
       "Idempotency-Key": `order-approved-finance/${order.external_reference}`,
     });
     expect(JSON.parse(String(capturedInit?.body))).toMatchObject({
-      to: ["financeirosalaobecker@gmail.com"],
+      to: ["financeiro@example.com"],
     });
+  });
+
+  it("nao envia e-mail financeiro sem um destinatario configurado", async () => {
+    const request: typeof fetch = vi.fn();
+    const env = {
+      RESEND_API_KEY: "re_test",
+      ORDER_NOTIFICATION_FROM: "Salao Becker <pedidos@example.com>",
+    } as Env;
+
+    await expect(sendApprovedOrderEmail(order, env, request)).rejects.toThrow("E-mail do financeiro");
+    expect(request).not.toHaveBeenCalled();
   });
 
   it("envia uma mensagem separada ao e-mail do cliente", async () => {
@@ -86,8 +97,8 @@ describe("notificacao de pedido aprovado", () => {
     });
     const env = {
       RESEND_API_KEY: "re_test",
-      ORDER_NOTIFICATION_FROM: "Salao Becker <pedidos@salaobecker.com.br>",
-      ORDER_NOTIFICATION_TO: "financeirosalaobecker@gmail.com",
+      ORDER_NOTIFICATION_FROM: "Salao Becker <pedidos@example.com>",
+      ORDER_NOTIFICATION_TO: "financeiro@example.com",
     } as Env;
 
     await expect(sendApprovedCustomerEmail(order, env, request)).resolves.toBe("email_customer_123");
@@ -103,7 +114,7 @@ describe("notificacao de pedido aprovado", () => {
     const request: typeof fetch = vi.fn();
     const env = {
       RESEND_API_KEY: "re_test",
-      ORDER_NOTIFICATION_FROM: "Salao Becker <pedidos@salaobecker.com.br>",
+      ORDER_NOTIFICATION_FROM: "Salao Becker <pedidos@example.com>",
     } as Env;
 
     await expect(

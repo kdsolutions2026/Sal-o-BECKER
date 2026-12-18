@@ -1,4 +1,41 @@
-.vercel
+# Configuração privada e estado dos provedores
 .env*
+.dev.vars*
+!.dev.vars.example
+.vercel/
+.wrangler/
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+*.local.*
+wrangler.local.toml
+
+# Dependências e ferramentas
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+.agents/
+.codex-*/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Arquivos de trabalho e dados
 PACOTE-GITHUB-CLOUDFLARE/
+_frontend_backup_*/
+_local/
 tmp/
+output/
+*.log
+*.bak
+*.zip
+*.sqlite*
+*.db
+*.csv
+*.xlsx
+*.sql
+!backend/cloudflare/migrations/*.sql
